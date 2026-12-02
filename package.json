@@ -1,15 +1,16 @@
 {
   "name": "matvey-speech-play",
-  "version": "16.0.0",
+  "version": "17.0.0",
   "private": true,
   "description": "Buildless offline family games. Dependencies are only for development checks.",
   "scripts": {
-    "test": "node tests/smoke.cjs && node tests/regression.cjs && node tests/picnic.cjs && node tests/picnic-fallback.cjs && node tests/world-games.cjs && node tests/voice.cjs",
+    "test": "node tests/smoke.cjs && node tests/regression.cjs && node tests/picnic.cjs && node tests/picnic-fallback.cjs && node tests/world-games.cjs && node tests/voice.cjs && node tests/v17.cjs && node tests/upgrade-v17.cjs",
     "cache": "python3 tools/update-cache.py",
     "vendor:three": "node tools/vendor-three.cjs",
     "build": "node tools/build-release.cjs",
     "models:build": "blender -b -t 2 --python tools/build-models.py",
-    "test:voice": "node tests/voice.cjs"
+    "test:voice": "node tests/voice.cjs",
+    "test:v17": "node tests/v17.cjs"
   },
   "devDependencies": {
     "playwright": "^1.58.0",

@@ -1,6 +1,9 @@
 import {createLocalVoice} from './local-voice.js';
 import {createVoiceStudio} from './voice-studio.js';
 import {buildVoiceCatalogue} from './voice-data.js';
+import {createSpeechProfile,speechModel} from './vocabulary.js';
+import {createBubbleGame} from './bubble-game.js';
+import {initSpeechParent} from './speech-parent.js';
 
 
 (function(){
@@ -17,6 +20,8 @@ try{
   if(raw)S=Object.assign(S,JSON.parse(raw));
 }catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(e){return false;}}
+const speechProfile=createSpeechProfile(()=>S,save);
+let bubbleGame=null;
 window.MatveyFamilyStore={get:()=>S.familyRewards,put:value=>{const old=S.familyRewards;S.familyRewards=value;if(save())return true;S.familyRewards=old;return false;}};
 
 /* ======================= УТИЛИТЫ ======================= */
@@ -91,10 +96,10 @@ function cheer(){
 }
 
 /* ======================= ЗВУКИ-ЭФФЕКТЫ ======================= */
-let ac=null;
-function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac;}
+let ac=null,fxGain=null;
+function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(!fxGain){fxGain=ac.createGain();fxGain.gain.value=S.voiceOn&&window.MatveyGameBridge?.isSpeaking()?0:1;fxGain.connect(ac.destination);}if(ac.state==='suspended')ac.resume();return ac;}
 function tone(notes){
-  if(!S.sound)return;
+  if(!S.sound||S.voiceOn&&window.MatveyGameBridge?.isSpeaking())return;
   try{
     const c=ctx();let t=c.currentTime;
     notes.forEach(([f,d,v,type])=>{
@@ -102,7 +107,7 @@ function tone(notes){
       o.type=type||'sine';o.frequency.value=f;
       g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||.2,t+.02);
       g.gain.exponentialRampToValueAtTime(0.0001,t+d);
-      o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.02);t+=d*.7;
+      o.connect(g);g.connect(fxGain);o.start(t);o.stop(t+d+.02);t+=d*.7;
     });
   }catch(e){}
 }
@@ -276,14 +281,14 @@ function buildLesson(){
 }
 
 /* ======================= СОСТОЯНИЕ ЭКРАНОВ ======================= */
-let L=null,waitTm=null,sessionStart=Date.now(),bubTm=null,childMode=false,wakeLock=null,breakShown=false;
+let L=null,waitTm=null,sessionStart=Date.now(),childMode=false,wakeLock=null,breakShown=false;
 const SCREENS=['home','lesson','end','roomScr','bubScr','recScr','adventureScr','montessoriScr','discoveryScr','liveScr','magicScr','picnicScr','worldScr'];
-function show(id){if(id!=='recScr')voiceStudio?.close();SCREENS.forEach(s=>$(s).hidden=(s!==id));}
+function show(id){if(id!=='bubScr')bubbleGame?.close();if(id!=='recScr')voiceStudio?.close();SCREENS.forEach(s=>$(s).hidden=(s!==id));}
 const alive=tok=>!!L&&L.tok===tok&&childMode&&!breakShown;
 function overLimit(){return !!S.sessionMin&&(Date.now()-sessionStart)>=S.sessionMin*60000*FAST()*(window.__fast?50:1);}
 
 function renderHome(){
-  stopWait();clearInterval(bubTm);stopSpeak();
+  stopWait();stopSpeak();
   $('homeStars').textContent=S.stars;
   const got=Math.floor(S.stars/PER_STICKER);
   $('collection').innerHTML=STICKERS.map((s,i)=>'<div class="sticker'+(i<got?'':' locked')+'">'+(i<got?s:'❓')+'</div>').join('');
@@ -671,31 +676,7 @@ function openRoom(){
   });
   show('roomScr');
 }
-function openBubbles(){
-  show('bubScr');
-  const box=$('bubbles');box.innerHTML='';
-  clearInterval(bubTm);
-  const spawn=()=>{
-    if($('bubScr').hidden){clearInterval(bubTm);return;}
-    if(box.children.length>9)return;
-    const sz=70+Math.random()*60;
-    const b=document.createElement('button');b.className='bub';b.setAttribute('aria-label','пузырь');
-    b.style.width=b.style.height=sz+'px';
-    b.style.left=Math.random()*Math.max(20,box.clientWidth-sz)+'px';
-    b.style.setProperty('--h',(box.clientHeight+160)+'px');
-    b.style.setProperty('--dur',(5+Math.random()*4)+'s');
-    bindKidTap(b,()=>{
-      const w=rnd(['ПУФ!','ЛОП!','П-П-П!']);
-      b.remove();sndTap();
-      const wp=document.createElement('div');wp.className='word-pop';wp.textContent=w;
-      $('fx').appendChild(wp);setTimeout(()=>wp.remove(),1350);
-      say(w);
-    });
-    b.addEventListener('animationend',()=>b.remove());
-    box.appendChild(b);
-  };
-  spawn();bubTm=setInterval(spawn,700);
-}
+function openBubbles(){micStop();bubbleGame?.open();}
 
 /* ======================= ЗАПИСЬ ГОЛОСА ======================= */
 voiceStudio=createVoiceStudio({library:localVoice,settings:()=>S,save,glyph,
@@ -830,12 +811,12 @@ $('resetBtn').onclick=()=>{
 $('playBtn').onclick=()=>{tone([[660,.08,.1]]);sessionStart=Date.now();startLesson();};
 $('childBtn').onclick=openModeSheet;
 $('roomBtn').onclick=()=>{tone([[660,.08,.1]]);openRoom();};
-$('bubBtn').onclick=()=>{tone([[660,.08,.1]]);openBubbles();};
+
 $('againBtn').onclick=()=>{startLesson();};
 $('endHome').onclick=renderHome;
 $('homeBtn').onclick=renderHome;
 $('roomHome').onclick=renderHome;
-$('bubHome').onclick=renderHome;
+$('bubHome').onclick=()=>window.MatveyGameBridge.home();
 $('recHome').onclick=()=>{stopSpeak();renderHome();$('parent').hidden=false;syncPanel();};
 $('sayBtn').onclick=()=>{if(L&&L.tasks[L.i])say(L.tasks[L.i].speak);};
 $('sheetGo').onclick=enterChild;
@@ -1146,12 +1127,18 @@ function liveOpen(){stopSpeak();show('liveScr');$('liveBear').src=MATVEY_ART['be
  if(!box.children.length)box.innerHTML='<p class="v6-soft-note">Все карточки скрыты в настройках родителей. Откройте ⚙️ → Проверка карточек.</p>';
  $('liveInstruction').textContent='Послушай, кто как говорит!';if(S.voiceOn)say('Привет! Нажми на животное. Послушай и повтори!');
 }
+function livePhrase(x){
+ if(cardReview(x.key).voice||!S.speechProfile)return reviewPhrase(x);
+ const level=speechProfile.level('words');
+ if(x.key==='cow')return speechProfile.enabled('animal.cow')?speechModel('animal.cow',level):'Посмотрим на картинку.';
+ return level===1?'Посмотри. '+x.word:level===2?x.sound:level===3?x.word:level===6?'Кто это? '+x.word+'. '+x.sound:reviewPhrase(x);
+}
 function liveSpeak(x,btn){
- LIVE_TOKEN++;const tok=LIVE_TOKEN;stopSpeak();sndTap();
+ LIVE_TOKEN++;const tok=LIVE_TOKEN;sndTap();
  if(liveActive&&liveActive!==btn)liveActive.classList.remove('is-talking');liveActive=btn;
- btn.classList.remove('is-talking');void btn.offsetWidth;btn.classList.add('is-talking');
+ btn.classList.add('is-talking');
  $('liveInstruction').textContent=x.word+'! '+x.sound+'! Попробуй повторить!';
- say(reviewPhrase(x));setTimeout(()=>{if(tok===LIVE_TOKEN){btn.classList.remove('is-talking');}},2150);
+ say(livePhrase(x)).then(()=>{if(tok===LIVE_TOKEN)btn.classList.remove('is-talking');});
 }
 $('liveBtn').onclick=liveOpen;$('liveHome').onclick=()=>{LIVE_TOKEN++;stopSpeak();renderHome()};$('liveRepeat').onclick=()=>say('Нажми на животное, послушай и повтори!');
 
@@ -1415,11 +1402,17 @@ document.documentElement.style.setProperty('--bear-portrait','url(\"'+MATVEY_ART
 fillMascots();
 renderHome();
 window.MatveyGameBridge={
- say,stop:stopSpeak,tap:sndTap,good:sndGood,
- enter:(screen='picnicScr')=>{L=null;stopWait();clearInterval(bubTm);storyStop();mClearTimer();magicClear();clearTimeout(D.timer);D.stamp++;stopSpeak();show(screen);},
- home:()=>{if(['#cafe','#parcels','#garden'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);renderHome();},
+ say,stop:stopSpeak,tap:sndTap,good:sndGood,isSpeaking:localVoice.isSpeaking,whenIdle:localVoice.whenIdle,
+ profile:speechProfile,model:(id,vars)=>speechProfile.enabled(id)?speechModel(id,speechProfile.level('words'),vars):'Поиграем вместе.',
+ enter:(screen='picnicScr')=>{L=null;stopWait();storyStop();mClearTimer();magicClear();clearTimeout(D.timer);D.stamp++;stopSpeak();show(screen);},
+ home:()=>{if(['#cafe','#parcels','#garden','#bubbles'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);renderHome();},
  award:(kind='picnic')=>{S.stars++;const key={picnic:'picnicServed',parcels:'parcelsDelivered',garden:'gardenHarvested'}[kind]||'picnicServed';S[key]=(S[key]||0)+1;save();}
 };
+bubbleGame=createBubbleGame({bridge:()=>window.MatveyGameBridge,profile:speechProfile,bindTap:bindKidTap});
+initSpeechParent({profile:speechProfile,game:bubbleGame,settings:()=>S,save});
+window.__bubbles={open:openBubbles,state:bubbleGame.state,pop:bubbleGame.pop,session:bubbleGame.session};
+window.__speechProfile=speechProfile;
+window.addEventListener('matvey:speech',event=>{document.body.classList.toggle('speech-playing',event.detail.active);if(ac&&fxGain)fxGain.gain.setTargetAtTime(event.detail.active&&S.voiceOn?0:1,ac.currentTime,.01);});
 window.__matveyVoice={ready:localVoice.ready,plan:text=>localVoice.plan(text).map(({kind,text,key})=>({kind,text,key})),say,stop:stopSpeak,keys:localVoice.keys};
 window.__sp={buildLesson,S:()=>S,setStage:n=>{S.stage=n;},
   b:{tMouth,tAct,tFill,tScene,tRequest,tTap3,tCups,tToy,tFind,tWarm,tSayNew},

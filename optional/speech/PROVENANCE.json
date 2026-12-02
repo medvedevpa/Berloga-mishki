@@ -1,0 +1,10 @@
+{
+  "engine": "vosk-browser 0.0.8",
+  "enginePackageSHA1": "03b32e0e6a4c2dc5e9062fc0146f0cf58f5f21ea",
+  "model": "vosk-model-small-ru-0.22",
+  "license": "Apache-2.0",
+  "official": "https://alphacephei.com/vosk/models",
+  "downloadMirror": "https://github.com/BartekReterski/VoskModels/releases/download/v1/vosk-model-small-ru-0.22.zip",
+  "originalZipSHA256": "961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4",
+  "packaging": "Original files placed under model/ in deterministic gzip tar; weights unchanged"
+}

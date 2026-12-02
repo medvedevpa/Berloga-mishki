@@ -45,7 +45,7 @@ let browser;
  await p.evaluate(()=>{
   window.__nativeAudio=window.Audio;window.__audioLog=[];window.__holdClip=false;window.__rejectClip=false;
   window.Audio=class{
-   constructor(){this.duration=.02;}
+   constructor(){this.duration=.02;window.__lastAudio=this;}
    play(){window.__audioLog.push('clip');if(window.__rejectClip)return Promise.reject(Error('blocked'));
     setTimeout(()=>this.onloadedmetadata?.(),0);if(!window.__holdClip)setTimeout(()=>this.onended?.(),20);return Promise.resolve();}
    pause(){}removeAttribute(){}load(){}
@@ -63,6 +63,8 @@ let browser;
  });assert.equal(cancellation.settled,true);assert.deepEqual(cancellation.log,['clip']);
  await p.evaluate(async()=>{window.__audioLog=[];window.__rejectClip=true;await window.__matveyVoice.say('ДАЙ');window.__rejectClip=false;});
  assert.deepEqual(await p.evaluate(()=>window.__audioLog),['clip','ДАЙ']);
+ const repeatedClip=await p.evaluate(async()=>{window.__audioLog=[];window.__holdClip=true;const promises=[];for(let i=0;i<21;i++)promises.push(window.__matveyVoice.say('ЕЩЁ'));await new Promise(r=>setTimeout(r,20));const starts=window.__audioLog.length;window.__matveyVoice.stop();await Promise.all(promises);window.__holdClip=false;return starts;});assert.equal(repeatedClip,1);
+ const interrupted=await p.evaluate(async()=>{window.__holdClip=true;window.__audioLog=[];let settled=false;const playing=window.__matveyVoice.say('ЕЩЁ').then(()=>settled=true);await new Promise(r=>setTimeout(r,10));window.__lastAudio.onpause?.();await Promise.race([playing,new Promise(r=>setTimeout(r,100))]);window.__holdClip=false;return {settled,log:window.__audioLog};});assert.equal(interrupted.settled,true);assert.deepEqual(interrupted.log,['clip']);
  await p.evaluate(()=>{window.Audio=window.__nativeAudio;window.__sp.S().voiceOn=false;});
  console.log('Legacy recordings, sentence matching, boundaries, fallback and cancellation passed');
  // Real recorder + real IndexedDB + local signal processing (not a mocked MediaRecorder).

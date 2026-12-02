@@ -34,7 +34,7 @@ async function writeClips(rows,deletions=[]){
 }
 
 export function createLocalVoice({settings,voice,talk,stopTalk,fast=()=>1}){
- const clips=new Map(),subscribers=new Set();let active=null,meta={custom:[],missing:[]},metaTimer;
+ const clips=new Map(),subscribers=new Set();let active=null,lastCompleted=null,meta={custom:[],missing:[]},metaTimer;
  try{const raw=JSON.parse(localStorage.getItem(META)||'null');if(raw){meta.custom=(raw.custom||[]).filter(x=>typeof x==='string').slice(0,200);meta.missing=(raw.missing||[]).filter(x=>typeof x==='string').slice(0,200);}}catch{}
  const persist=()=>{try{localStorage.setItem(META,JSON.stringify(meta));}catch{}};
  const notify=()=>subscribers.forEach(fn=>fn());
@@ -61,18 +61,23 @@ export function createLocalVoice({settings,voice,talk,stopTalk,fast=()=>1}){
   }
   return result;
  }
+ const announce=active=>window.dispatchEvent(new CustomEvent('matvey:speech',{detail:{active}}));
  function stop(){
-  const previous=active;active=null;previous?.cancel();
+  const previous=active;active=null;previous?.cancel();if(previous)announce(false);
   try{window.speechSynthesis?.cancel();}catch{}stopTalk();
  }
  function say(text,options={}){
-  stop();
-  return new Promise(resolve=>{
+  const key=normalizePhrase(text)+(options.recordingURL||'');
+  if(!options.restart&&active?.key===key)return active.promise;
+  const pause=Math.max(0,Math.min(3000,Number(settings().speechRepeatPauseMs??650)));
+  if(!options.restart&&!options.force&&!active&&lastCompleted?.key===key&&performance.now()-lastCompleted.at<pause)return Promise.resolve();
+  stop();let session;
+  const promise=new Promise(resolve=>{
    let cancelled=false,finished=false,cleanup=()=>{};
-   const session={cancel:()=>{cancelled=true;cleanup();finish();}};
-   function finish(){if(finished)return;finished=true;cleanup();if(active===session){active=null;stopTalk();}resolve();}
+   session={key,promise:null,cancel:()=>{cancelled=true;cleanup();finish();}};
+   function finish(){if(finished)return;finished=true;cleanup();if(active===session){active=null;if(!cancelled)lastCompleted={key,at:performance.now()};stopTalk();announce(false);}resolve();}
    const current=()=>!cancelled&&active===session;
-   active=session;
+   active=session;announce(true);
    const estimate=t=>Math.max(800,normalizePhrase(t).replace(/ /g,'').length*130/(settings().rate/.8||1));
    function silent(t){return new Promise(done=>{
     talk(t,estimate(t));const timer=setTimeout(done,estimate(t)*fast());cleanup=()=>{clearTimeout(timer);done();};
@@ -81,24 +86,27 @@ export function createLocalVoice({settings,voice,talk,stopTalk,fast=()=>1}){
     if(!current()){done();return;}
     if(!window.speechSynthesis){silent(t).then(done);return;}
     let timer,ended=false,u;
-    const end=()=>{if(ended)return;ended=true;clearTimeout(timer);if(u)u.onstart=u.onend=u.onerror=null;done();};
+    const end=()=>{if(ended)return;ended=true;clearTimeout(timer);if(u)u.onstart=u.onend=u.onerror=u.onpause=null;done();};
     cleanup=end;
     try{
      u=new SpeechSynthesisUtterance(t.replace(/[-–—]/g,' '));u.lang='ru-RU';u.rate=settings().rate||.8;u.pitch=1.2;
-     if(voice())u.voice=voice();u.onstart=()=>{if(current())talk(t,estimate(t));};u.onend=end;u.onerror=end;
+     if(voice())u.voice=voice();u.onstart=()=>{if(current())talk(t,estimate(t));};u.onend=end;
+     u.onpause=()=>{if(current())stop();else end();};
+     u.onerror=event=>{if(current()&&['interrupted','canceled','not-allowed','audio-busy'].includes(event.error))stop();else end();};
      timer=setTimeout(()=>{if(current())window.speechSynthesis.cancel();end();},Math.min(90000,estimate(t)+5000));
      window.speechSynthesis.speak(u);
     }catch{end();}
    });}
    function recording(part){return new Promise(done=>{
     let a,timer,ended=false;
-    const end=ok=>{if(ended)return;ended=true;clearTimeout(timer);if(a){a.onended=a.onerror=a.onloadedmetadata=null;a.pause();a.removeAttribute('src');a.load();}done(ok);};
+    const end=ok=>{if(ended)return;ended=true;clearTimeout(timer);if(a){a.onended=a.onerror=a.onloadedmetadata=a.onpause=null;a.pause();a.removeAttribute('src');a.load();}done(ok);};
     cleanup=()=>end(false);
     try{
      a=new Audio(part.url);
      const arm=ms=>{clearTimeout(timer);timer=setTimeout(()=>end(false),ms);};arm(10000);
      a.onloadedmetadata=()=>{if(current()&&Number.isFinite(a.duration)&&a.duration>0){talk(part.text,a.duration*1000);arm(a.duration*1000+5000);}};
      a.onended=()=>end(true);a.onerror=()=>end(false);
+     a.onpause=()=>{if(!a.ended&&current())stop();};
      a.play().then(()=>{if(!current()){end(false);return;}talk(part.text,Number.isFinite(a.duration)?a.duration*1000:estimate(part.text));if(!Number.isFinite(a.duration))arm(90000);}).catch(()=>end(false));
     }catch{end(false);}
    });}
@@ -120,6 +128,7 @@ export function createLocalVoice({settings,voice,talk,stopTalk,fast=()=>1}){
     finish();
    })().catch(finish);
   });
+  session.promise=promise;return promise;
  }
  async function put(text,blob){
   await ready;const k=normalizePhrase(text);if(!k||!(blob instanceof Blob)||!blob.size)throw Error('Пустая запись');
@@ -161,7 +170,8 @@ export function createLocalVoice({settings,voice,talk,stopTalk,fast=()=>1}){
   for(const text of [...names,...rows.map(([k])=>k)])if(!meta.custom.some(t=>normalizePhrase(t)===normalizePhrase(text)))meta.custom.push(cleanPhrase(text));
   meta.custom=meta.custom.slice(-200);persist();notify();return {added:rows.length,kept:pack.clips.length-rows.length};
  }
- return {ready,say,stop,put,remove,plan,exportPack,importPack,
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});window.addEventListener('pagehide',stop);
+ return {ready,say,stop,put,remove,plan,exportPack,importPack,isSpeaking:()=>!!active,whenIdle:()=>active?.promise||Promise.resolve(),
   preview:(blob,text)=>{const url=URL.createObjectURL(blob);return say(text,{force:true,recordedOnly:true,trackMissing:false,recordingURL:url}).finally(()=>URL.revokeObjectURL(url));},
   has:text=>clips.has(normalizePhrase(text)),keys:()=>[...clips.keys()],
   custom:()=>meta.custom.slice(),missing:()=>meta.missing.filter(t=>!clips.has(normalizePhrase(t))),

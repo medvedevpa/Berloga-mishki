@@ -1,10 +1,11 @@
-import {WORLD_GAMES} from './world-games-data.js?v=16';
-import {ParcelWorld,GardenWorld} from './world-games-scene.js?v=16';
+import {WORLD_GAMES} from './world-games-data.js?v=17';
+import {ParcelWorld,GardenWorld} from './world-games-scene.js?v=17';
 const $=id=>document.getElementById(id);
-let world=null,active=false,kind='parcels',round=0,step=0,solved=false,selected=null,count=0,started=0,level=1,timer=0,epoch=0,abort=null;
+let world=null,active=false,kind='parcels',round=0,step=0,solved=false,selected=null,count=0,started=0,timer=0,epoch=0,abort=null;
 const bridge=()=>window.MatveyGameBridge;
 const config=()=>WORLD_GAMES[kind];const item=()=>config().rounds[round];const task=()=>config().steps[step];
 const fill=text=>text.replaceAll('{item}',item().acc).replaceAll('{house}',item().house);
+const word=()=>bridge().model(({choose:'request.give',pack:'action.pack',close:'action.close',deliver:'share.take',plant:'action.plant',water:'action.water',harvest:'share.take'})[task().id],{item:kind==='garden'&&task().id==='choose'?'семена':item().acc});
 const say=text=>bridge().say(text);const status=text=>$('worldStatus').textContent=text;
 function effect(){bridge().tap();if($('worldHaptic').checked&&navigator.vibrate)navigator.vibrate(12);}
 function makeButton(text,id,fn){const b=document.createElement('button');b.type='button';b.className='picnic-action';b.dataset.worldAction=id;b.textContent=text;b.onclick=fn;return b;}
@@ -30,15 +31,15 @@ function actions(){
 }
 function begin(){
  clearTimeout(timer);epoch++;solved=false;selected=null;count=0;started=performance.now();world.configure(task(),round);
- $('worldTitle').textContent=task().title;$('worldWord').textContent=fill(task().words[level]);$('worldInstruction').textContent=fill(task().instruction);$('worldReal').textContent=task().real;$('worldRound').textContent=(round+1)+' из 3 · '+item().name;
+ $('worldTitle').textContent=task().title;$('worldWord').textContent=word();$('worldInstruction').textContent=fill(task().instruction);$('worldReal').textContent=task().real;$('worldRound').textContent=(round+1)+' из 3 · '+item().name;
  $('worldNext').hidden=true;$('worldNext').disabled=true;$('worldSpeech').hidden=true;
  $('worldSteps').replaceChildren(...config().steps.map((s,i)=>{const span=document.createElement('span');span.textContent=(i+1)+' · '+s.title.split(' ')[0];span.className=i<step?'done':i===step?'current':'';if(i===step)span.setAttribute('aria-current','step');return span;}));
- actions();status(fill(task().instruction));world.highlight(task().id==='choose'?item().id:task().id==='pack'||task().id==='close'?'box':task().id==='harvest'?'harvest':item().home);say(fill(task().words[level])+'. '+fill(task().instruction));
+ actions();status(fill(task().instruction));world.highlight(task().id==='choose'?item().id:task().id==='pack'||task().id==='close'?'box':task().id==='harvest'?'harvest':item().home);say(word()+'. '+fill(task().instruction));
 }
 function succeed(){
- if(solved||!active)return false;solved=true;world.complete();actions();bridge().good();status('Получилось! Попробуй сказать «'+fill(task().words[level])+'» или покажи жест. Мы подождём.');$('worldSpeech').hidden=false;$('worldSpeechWord').textContent=fill(task().words[level]);
+ if(solved||!active)return false;solved=true;world.complete();actions();bridge().good();status('Получилось! Попробуй сказать «'+word()+'» или покажи жест. Мы подождём.');$('worldSpeech').hidden=false;$('worldSpeechWord').textContent=word();
  $('worldNext').hidden=false;$('worldNext').textContent=step===3?(round===2?'Наши открытия ➜':'Следующее приключение ➜'):'Дальше ➜';const token=epoch;timer=setTimeout(()=>{if(active&&token===epoch&&solved)$('worldNext').disabled=false;},Math.max(0,3000-(performance.now()-started)));
- if(step===3)bridge().award(kind);say('Получилось! '+fill(task().words[level]));return true;
+ if(step===3)bridge().award(kind);say('Получилось! '+word());return true;
 }
 function act(type,id){
  if(!active||solved||!world)return false;const stage=task().id;
@@ -67,8 +68,8 @@ function create(){try{$('worldError').hidden=true;const Type=kind==='parcels'?Pa
 export function open(game){
  if(active||!WORLD_GAMES[game])return;kind=game;active=true;bridge().enter('worldScr');abort=new AbortController();const o={signal:abort.signal};
  $('worldName').textContent=config().title;$('worldTag').textContent=config().subtitle;$('worldHaptic').disabled=typeof navigator.vibrate!=='function';
- $('worldHome').addEventListener('click',close,o);$('worldNext').addEventListener('click',next,o);$('worldReplay').addEventListener('click',()=>say(fill(task().words[level])+'. '+fill(task().instruction)),o);
- $('worldLevel').addEventListener('change',()=>{level=Number($('worldLevel').value);$('worldWord').textContent=fill(task().words[level]);say(fill(task().words[level]));},o);
+ $('worldHome').addEventListener('click',close,o);$('worldNext').addEventListener('click',next,o);$('worldReplay').addEventListener('click',()=>say(word()+'. '+fill(task().instruction)),o);
+ $('worldLevel').addEventListener('change',()=>{bridge().profile.write({level:Number($('worldLevel').value)});$('worldWord').textContent=word();say(word());},o);
  $('worldTry').addEventListener('click',()=>{status('Спасибо за попытку! Можно отвечать звуком, словом или жестом.');say('Спасибо за попытку!');},o);
  $('worldRetry').addEventListener('click',create,o);window.addEventListener('pagehide',close,o);create();
 }

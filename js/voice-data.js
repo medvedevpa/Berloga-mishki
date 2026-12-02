@@ -1,8 +1,9 @@
 import {FOODS,STEPS} from './picnic-data.js';
 import {WORLD_GAMES} from './world-games-data.js';
 import {normalizePhrase,cleanPhrase,sentenceParts} from './local-voice.js';
+import {VOCABULARY} from './vocabulary.js';
 
-export const VOICE_GROUPS=[['starter','Быстрый старт · 24 реплики'],['words','Слова и звуки'],['cards','Живые карточки'],['games','Все три 3D-игры'],['more','Приключения и мини-игры'],['missing','Игра прозвучала без записи'],['custom','Мои фразы'],['saved','Все мои записи']];
+export const VOICE_GROUPS=[['starter','Быстрый старт · 24 реплики'],['speech','Речевые подсказки V17'],['words','Слова и звуки'],['cards','Живые карточки'],['games','Все три 3D-игры'],['more','Приключения и мини-игры'],['missing','Игра прозвучала без записи'],['custom','Мои фразы'],['saved','Все мои записи']];
 export function buildVoiceCatalogue(library){
  const rows=[],seen=new Set(),lesson=window.MATVEY_LESSON_DATA,data=window.MATVEY_GAME_DATA;
  const add=(w,e='🎙️',group='words')=>{
@@ -10,6 +11,7 @@ export function buildVoiceCatalogue(library){
   if(k&&!seen.has(id)){seen.add(id);rows.push({k,w:cleanPhrase(w),e,group});}
  };
  const sentences=(text,e,group)=>sentenceParts(text).forEach(t=>add(t,e,group));
+ VOCABULARY.forEach(v=>v.models.filter(text=>!text.includes('{')).forEach(text=>sentences(text,'🎙️','speech')));
  ['ДАЙ','НА','ЕЩЁ','МОЙ','МЕШАЙ','ЛЕЙ','САЖАЙ','ЗАКРОЙ','ОП','КАП-КАП','ТУК-ТУК','АМ-АМ','ТУ-ТУ','МЕШ-МЕШ','Молодец!','Ура!','Получилось!','Давай дальше!','Я тебя услышала!','Спасибо!','ДА','НЕТ','Привет!','Пока-пока!'].forEach(w=>add(w,'🌟','starter'));
  lesson.PRAISE.forEach(p=>{add(p,'🌟');sentences(p,'🌟','words');});
  ['Я тебя услышала!','Всё! Пока-пока!','Молодец! Давай дальше!','Давай дальше!'].forEach(t=>{add(t,'🌟');sentences(t,'🌟','words');});

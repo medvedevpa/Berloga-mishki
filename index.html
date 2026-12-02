@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Играем и говорим — Мишка Матвей</title>
 <meta name="theme-color" content="#79c85d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Мишка Матвей"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./icon-192.png">
-<link rel="stylesheet" href="css/stylesheet-v16-9fdf0ce6df.css">
+<link rel="stylesheet" href="css/stylesheet-v17-f2f41fd15e.css">
 </head>
 <body>
 
@@ -239,11 +239,16 @@
 <section id="bubScr" class="screen" hidden>
   <div class="top">
     <button class="icon-btn" id="bubHome" aria-label="Домой">🏠</button>
-    <div style="flex:1;text-align:center;font-weight:800;font-size:22px">Лопай пузыри!</div>
+    <div class="bubble-title">Поляна пузырей<small id="bubbleModeLabel">Игра касанием</small></div>
     <button class="icon-btn" data-gear aria-label="Для родителей">⚙️</button>
   </div>
-  <div class="bubbles" id="bubbles"></div>
-  <div class="tip">Лопайте пузыри и говорите «ПУФ!». Ещё лучше — подуйте настоящие мыльные пузыри вместе: дуть и лопать — хорошая тренировка губ.</div>
+  <div class="bubbles bubble-clearing" id="bubbles">
+    <div id="bubbleCanvas" data-renderer="2d"></div><div id="bubbleTargets"></div>
+    <div class="bubble-friend"><img src="assets/bear-hero.webp" alt="Мишка Матвей"><span id="bubbleRemaining">Пузырей: 4</span></div>
+    <p id="bubblePrompt" class="bubble-prompt" role="status">Лови пузыри!</p>
+  </div>
+  <div class="bubble-console"><span id="bubbleMic" role="status">Микрофон выключен</span><div class="bubble-actions"><button id="bubbleMore" class="btn green">Ещё пузыри</button><button id="bubbleRetry" class="btn ghost" hidden>Слушать снова</button><button id="bubbleReplay" class="btn ghost">Послушать</button><button id="bubblePause" class="btn ghost">Пауза</button></div></div>
+  <details class="bubble-real"><summary>Поиграем по-настоящему</summary>Пускайте настоящие мыльные пузыри вместе. После каждой порции спокойно подождите жеста, звука или слова «ещё». Не требуйте идеального произношения.</details>
 </section>
 
 
@@ -417,10 +422,29 @@
       </div>
     </details>
 
+    <details id="speechParentDetails">
+      <summary>Речевые подсказки и голосовая игра · V17</summary>
+      <p>Выбирайте комфортные подсказки. Это не диагностика и не возрастная норма. Уровень речи не меняет сложность игровых действий.</p>
+      <label>Общий речевой уровень<select id="speechLevel"></select></label>
+      <button id="speechSimplify" class="btn ghost">Сделать подсказки проще до перезапуска</button>
+      <label><input id="speechSuggestions" type="checkbox"> Предлагать новый уровень по моим наблюдениям</label>
+      <div id="speechSuggestion" hidden><p id="speechSuggestionText"></p><button id="speechAcceptLevel" class="btn green">Подтверждаю новый уровень</button><button id="speechDismissLevel" class="btn ghost">Оставить текущий</button></div>
+      <details><summary>Независимые настройки навыков</summary><p>В V17 настройка «Слова» меняет подсказки в карточках, пузырях и 3D-играх. Остальные навыки сохраняются в профиле для следующих игровых адаптаций.</p><div id="speechSkills" class="speech-skill-grid"></div></details>
+      <details><summary>Локальный словарь и мои наблюдения</summary><label>Слово<select id="speechWord"></select></label><label><input id="speechEnabled" type="checkbox"> Использовать в новых речевых сценариях</label><label><input id="speechReviewed" type="checkbox"> Слово проверено мной</label><div id="speechObservations"></div><label>Подтверждённые варианты произношения<input id="speechVariants" type="text" placeholder="Через запятую, до 8 вариантов" maxlength="330"></label><label><input id="speechVariantConfirm" type="checkbox"> Я подтверждаю эти варианты</label><button id="speechSaveVariants" class="btn ghost">Сохранить варианты</button></details>
+      <label>Пауза перед повтором той же фразы<select id="speechPauseMs"><option value="0">Без паузы</option><option value="350">0,35 секунды</option><option value="650">0,65 секунды</option><option value="1000">1 секунда</option><option value="1500">1,5 секунды</option></select></label>
+      <label>Режим пузырей<select id="bubbleMode"><option value="touch">Касание · микрофон выключен</option><option value="attempt">Реакция на звуковую попытку · без определения слова</option><option value="command">Распознавание «ещё» · экспериментальный локальный модуль</option></select></label>
+      <p>Звуковой режим реагирует на голосоподобный звук, в том числе голос взрослого. Он не распознаёт слово. Экспериментальный словесный режим использует Vosk; точность на детской речи не подтверждена. После запуска распакованные веса занимают ещё около 90 МБ на устройстве. Движок требует много оперативной памяти; на слабом устройстве используйте касание. Касание доступно всегда, детское аудио не сохраняется.</p>
+      <div class="speech-resource"><strong>Речевой модуль · отдельная загрузка</strong><span id="speechPackStatus"></span><button id="speechPackDownload" class="btn ghost">Скачать речевой модуль</button><button id="speechPackRemove" class="btn ghost">Удалить речевой модуль</button></div>
+      <div class="speech-resource"><strong>Подробные 3D-модели · отдельный набор</strong><span id="modelsPackStatus"></span><button id="modelsPackDownload" class="btn ghost">Скачать все 3D-модели</button><button id="modelsPackRemove" class="btn ghost">Удалить скачанный 3D-набор</button></div>
+      <button id="packCancel" class="btn ghost" hidden>Отменить загрузку</button>
+      <details><summary>Диагностика голосового модуля</summary><pre id="speechDiagnostics">Микрофон выключен. Проверка не выполнялась.</pre><button id="speechMicTest" class="btn ghost">Проверить микрофон</button><button id="speechMicStop" class="btn ghost">Выключить микрофон</button><div class="voice-controls"><button data-speech-qa="confirmed" class="btn ghost">Верное срабатывание</button><button data-speech-qa="falseTriggers" class="btn ghost">Ложное срабатывание</button><button data-speech-qa="missed" class="btn ghost">Команда пропущена</button></div><small>Счётчики относятся к технике, не к развитию ребёнка. Распознавание не определяет, кто говорил. Для проверки ложного или пропущенного срабатывания используйте инструкцию тестирования; автоматической оценки точности нет.</small></details>
+      <div class="voice-controls"><button id="speechExport" class="btn ghost">Сохранить личный профиль</button><button id="speechImportBtn" class="btn ghost">Загрузить личный профиль</button><input id="speechImport" type="file" accept="application/json,.json" hidden></div>
+      <p id="speechParentStatus" role="status"></p>
+    </details>
     <details>
-      <summary>🎯 Этап игры</summary>
+      <summary>Набор упражнений базового занятия</summary>
       <div class="stages" id="stages">
-        <button class="stagebtn" data-stage="1"><b>1. Звуки, жесты, первые слова</b>Звукоподражания (АВ-АВ, БИ-БИ, БАХ), слоги, жесты, слова «ДАЙ», «НА». Пока слов 5–10.</button>
+        <button class="stagebtn" data-stage="1"><b>1. Звуки, жесты, первые слова</b>Звукоподражания (АВ-АВ, БИ-БИ, БАХ), слоги, жесты, слова «ДАЙ», «НА».</button>
         <button class="stagebtn" data-stage="2"><b>2. Слова-помощники и просьбы</b>ДАЙ, ЕЩЁ, НА, НЕТ, ДА, ВСЁ — просим вещи, ищем под коробками, называем действия.</button>
         <button class="stagebtn" data-stage="3"><b>3. Два слова вместе</b>«ДАЙ МЯЧ», «ЕЩЁ ЯБЛОКО» — когда слова этапа 2 уже звучат.</button>
       </div>
@@ -484,6 +508,6 @@
  <div id="familyContent"></div>
  <p id="familyMessage" role="status" aria-live="polite"></p>
 </dialog>
-<script type="module" src="js/release/v16/app-N76U7TPY.js"></script>
+<script type="module" src="js/release/v17/app-XAPVQ2HC.js"></script>
 </body>
 </html>

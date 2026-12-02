@@ -1,11 +1,11 @@
-import {FOODS,STEPS} from './picnic-data.js?v=16';
-import {PicnicScene} from './picnic-scene.js?v=16';
+import {FOODS,STEPS} from './picnic-data.js?v=17';
+import {PicnicScene} from './picnic-scene.js?v=17';
 const $=id=>document.getElementById(id);
-let world=null,active=false,round=0,step=0,solved=false,selected=null,placed=false,works=0,started=0,timer=0,level=1,epoch=0,granted=false,abort=null;
+let world=null,active=false,round=0,step=0,solved=false,selected=null,placed=false,works=0,started=0,timer=0,epoch=0,granted=false,abort=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const bridge=()=>window.MatveyGameBridge;
 const food=()=>FOODS[round%FOODS.length];
-const word=()=>STEPS[step].word[level].replace('{food}',food().acc);
+const word=()=>bridge().model(['request.give','action.wash','action.stir','share.take'][step],{item:food().acc});
 function status(text){$('picnicStatus').textContent=text;}
 function speak(text){bridge().say(text);}
 function buzz(){if($('picnicHaptic').checked&&navigator.vibrate)navigator.vibrate(14);}
@@ -71,7 +71,7 @@ function failed(){
 export function open(){
  if(active)return;active=true;$('picnicHaptic').disabled=typeof navigator.vibrate!=='function';bridge().enter();abort=new AbortController();const opts={signal:abort.signal};
  $('picnicHome').addEventListener('click',close,opts);$('picnicNext').addEventListener('click',next,opts);$('picnicReplay').addEventListener('click',()=>speak(solved?STEPS[step].success:word()+'. '+$('picnicInstruction').textContent),opts);
- $('picnicLevel').addEventListener('change',()=>{level=Number($('picnicLevel').value);$('picnicWord').textContent=word();speak(word());},opts);
+ $('picnicLevel').addEventListener('change',()=>{bridge().profile.write({level:Number($('picnicLevel').value)});$('picnicWord').textContent=word();speak(word());},opts);
  $('picnicTry').addEventListener('click',()=>{status('Спасибо за попытку! Звук, слово и жест — всё подходит.');speak('Молодец! Спасибо за попытку.');},opts);
  $('picnicRetry').addEventListener('click',()=>{if(world)world.dispose();create();},opts);
  window.addEventListener('pagehide',close,opts);create();
