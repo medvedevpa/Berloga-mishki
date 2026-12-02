@@ -1,5 +1,5 @@
-import {WORLD_GAMES} from './world-games-data.js?v=17';
-import {ParcelWorld,GardenWorld} from './world-games-scene.js?v=17';
+import {WORLD_GAMES} from './world-games-data.js?v=18';
+import {ParcelWorld,GardenWorld} from './world-games-scene.js?v=18';
 const $=id=>document.getElementById(id);
 let world=null,active=false,kind='parcels',round=0,step=0,solved=false,selected=null,count=0,started=0,timer=0,epoch=0,abort=null;
 const bridge=()=>window.MatveyGameBridge;

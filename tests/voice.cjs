@@ -92,7 +92,7 @@ let browser;
  // Exported clips are a local download; import merges without changing existing takes.
  const download= p.waitForEvent('download');await p.click('#recExport');const file=await download;const backup=path.join(out,'backup.json');await file.saveAs(backup);
  const pack=JSON.parse(fs.readFileSync(backup,'utf8'));assert.equal(pack.clips.length,4);
- await p.click('#recDel');assert(await p.locator('#recPlay').isDisabled());
+ await p.click('#recDel');await p.waitForFunction(()=>document.getElementById('recMsg').textContent.includes('Запись удалена'));assert(await p.locator('#recPlay').isDisabled());
  await p.setInputFiles('#recImport',backup);await p.waitForFunction(()=>document.getElementById('recMsg').textContent.includes('Добавлено записей: 1'));
  assert.equal(await p.evaluate(()=>window.__matveyVoice.keys().length),4);
  // Invalid packs must not partially write clips.

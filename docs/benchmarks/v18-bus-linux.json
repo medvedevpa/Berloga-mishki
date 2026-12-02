@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "environment": "Codex Cloud Linux / software WebGL",
+  "browser": "Chromium 155.0.8059.79 built on Debian GNU/Linux 13 (trixie)",
+  "viewport": [
+    390,
+    844
+  ],
+  "reducedMotion": true,
+  "scenario": "All four bus GLBs loaded, stationary at first stop, speech pack installed; initialize the one shared SpeechEngine. Final run without concurrent QA browsers; previousRun did overlap another QA browser. No physical phone. RSS sums all renderer processes of the measured browser, not pure model memory.",
+  "results": {
+    "beforeKiB": 435780,
+    "sampledPeakKiB": 834016,
+    "afterKiB": 742424,
+    "samples": 17,
+    "startupMs": 2565,
+    "ticks": 123,
+    "maxGap": 108.89999999850988,
+    "bus": {
+      "active": true,
+      "paused": false,
+      "busy": false,
+      "stage": "depart",
+      "stop": 0,
+      "webgl": true,
+      "loading": false,
+      "loaded": true,
+      "x": -11,
+      "lastFrame": 5681.5,
+      "microphone": "off",
+      "engine": "ready"
+    }
+  },
+  "previousRun": {
+    "beforeKiB": 423568,
+    "sampledPeakKiB": 770768,
+    "afterKiB": 619052,
+    "samples": 21,
+    "startupMs": 3282,
+    "ticks": 152,
+    "maxGap": 67.19999999925494,
+    "bus": {
+      "active": true,
+      "paused": false,
+      "busy": false,
+      "stage": "depart",
+      "stop": 0,
+      "webgl": true,
+      "loaded": true,
+      "x": -11,
+      "lastFrame": 8742.4,
+      "microphone": "off",
+      "engine": "ready"
+    }
+  }
+}

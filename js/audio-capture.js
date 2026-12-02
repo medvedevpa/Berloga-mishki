@@ -27,7 +27,7 @@ export class VoiceActivityDetection{
   const ms=samples.length/rate*1000;this.frames+=ms;
   if(this.frames<300){this.noise=Math.min(.025,Math.max(this.noise,rms*.7));return {type:'warmup'};}
   const threshold=Math.max(.012,this.noise*3);
-  const activity=rms>threshold&&zcr>.008&&zcr<.45;
+  const activity=rms>threshold&&zcr>.002&&zcr<.45;
   if(activity){this.activeMs+=ms;this.silenceMs=0;}else{this.silenceMs+=ms;if(this.activeMs===0)this.noise=this.noise*.96+Math.min(rms,.02)*.04;}
   if(this.activeMs>=180&&this.silenceMs>=550){this.ended=true;return {type:'attempt',speechMs:this.activeMs};}
   if(this.activeMs>6000){this.ended=true;return {type:'uncertain',speechMs:this.activeMs};}

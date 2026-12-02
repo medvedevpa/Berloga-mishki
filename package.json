@@ -1,16 +1,18 @@
 {
   "name": "matvey-speech-play",
-  "version": "17.0.0",
+  "version": "18.0.0",
   "private": true,
   "description": "Buildless offline family games. Dependencies are only for development checks.",
   "scripts": {
-    "test": "node tests/smoke.cjs && node tests/regression.cjs && node tests/picnic.cjs && node tests/picnic-fallback.cjs && node tests/world-games.cjs && node tests/voice.cjs && node tests/v17.cjs && node tests/upgrade-v17.cjs",
+    "test": "node tests/smoke.cjs && node tests/regression.cjs && node tests/picnic.cjs && node tests/picnic-fallback.cjs && node tests/world-games.cjs && node tests/voice.cjs && node tests/v17.cjs && node tests/upgrade-v18.cjs && node tests/bus.cjs && node tests/bus-voice.cjs && node tests/bus-safety.cjs && node tests/bus-input.cjs",
     "cache": "python3 tools/update-cache.py",
     "vendor:three": "node tools/vendor-three.cjs",
     "build": "node tools/build-release.cjs",
     "models:build": "blender -b -t 2 --python tools/build-models.py",
     "test:voice": "node tests/voice.cjs",
-    "test:v17": "node tests/v17.cjs"
+    "test:v17": "node tests/v17.cjs",
+    "test:bus": "node tests/bus.cjs && node tests/bus-voice.cjs && node tests/bus-safety.cjs && node tests/bus-input.cjs",
+    "models:bus": "blender -b -t 2 --python tools/build-bus.py"
   },
   "devDependencies": {
     "playwright": "^1.58.0",

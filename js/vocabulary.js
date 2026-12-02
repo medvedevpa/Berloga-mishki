@@ -14,10 +14,20 @@ export const VOCABULARY=[
  unit('animal.cow','корова','животные','комментарий',['Посмотри, корова.','Му-му!','Корова.','Корова мычит.','Это корова. Она мычит: му-му.','Кто пришёл? Корова. Как она говорит? Му-му!'],['live','adventure'],'Рассмотрите игрушечную корову и покормите её травой понарошку.','assets/animal-cow.webp','cow'),
  unit('social.hello','привет','общение','приветствие',['Помашем рукой.','Ау!','Привет!','Привет, мишка!','Привет, мишка Матвей!','Привет! Как дела? Хорошо!'],['phone','visitors'],'Поздоровайтесь с игрушкой голосом или жестом.','assets/bear-hero.webp','wave')
 ];
+VOCABULARY.push(...[
+ ['go','поехали',['Покажи автобус.','Би-би!','Едет.','Автобус едет.','Автобус едет по дороге.','Куда поедем? Поехали к друзьям.']],
+ ['open','открой',['Покажи двери.','Тук-тук!','Открой.','Открой двери.','Автобус приехал. Открой двери.','Кто пришёл на остановку? Откроем двери.']],
+ ['board','садись',['Посади друга.','Прыг-прыг!','Садись.','Привет, друг.','Друг едет в автобусе.','Кто едет в автобусе? Наш друг.']],
+ ['close','закрой',['Закроем двери.','Тук-тук!','Закрой.','Закрой двери.','Двери закрыты. Можно ехать.','Все сели? Закрой двери.']]
+].map(([id,ru,models])=>unit('transport.'+id,ru,'транспорт','действие',models,['bus'],'Поиграйте с настоящим игрушечным автобусом.','assets/bear-hero.webp','bus-'+id)));
+VOCABULARY.push(unit('social.bye','пока','общение','прощание',['Помашем рукой.','Пока-пока!','Пока.','Пока, друг.','Друзья приехали на поляну.','Мы приехали? Да. Пока, друзья!'],['bus'],'Попрощайтесь с игрушкой голосом или жестом.','assets/bear-hero.webp','wave'));
+VOCABULARY.push(unit('transport.stop','стой','транспорт','остановка',['Остановим автобус.','Стоп!','Стой.','Автобус стоит.','Автобус остановился у домика.','Остановимся? Стой, автобус!'],['bus'],'Остановите игрушечный автобус.','assets/bear-hero.webp','bus-stop'));
+VOCABULARY.push(unit('transport.bus','автобус','транспорт','называние',['Покажи автобус.','Би-би!','Автобус.','Дай автобус.','Жёлтый автобус едет по дороге.','Кто едет в автобусе? Наш друг.'],['bus'],'Рассмотрите настоящий игрушечный автобус.','assets/bear-hero.webp','bus-ride'));
+VOCABULARY[0].contexts={bus:['Прокатимся ещё.','Би-би!','Ещё!','Ещё поездка.','Хочу ещё прокатиться.','Поедем ещё? Да!']};
 VOCABULARY[0].commandForms=['ещё пузыри','дай ещё','хочу ещё','я хочу ещё пузыри'];
 const byId=new Map(VOCABULARY.map(v=>[v.id,v]));
 export const vocabularyEntry=id=>byId.get(id);
-export const speechModel=(id,level=3,vars={})=>{const entry=byId.get(id);return (entry?.models[Math.max(0,Math.min(5,level-1))]||entry?.ru||'').replace(/\{(\w+)\}/g,(_,key)=>vars[key]||'предмет');};
+export const speechModel=(id,level=3,vars={})=>{const entry=byId.get(id);return ((entry?.contexts?.[vars.game]||entry?.models)?.[Math.max(0,Math.min(5,level-1))]||entry?.ru||'').replace(/\{(\w+)\}/g,(_,key)=>vars[key]||'предмет');};
 export const OBSERVATION_STATES=[['encountered','Встречалось в игре'],['understands','Понимает'],['imitates','Пробует повторить'],['prompted','Использует с подсказкой'],['independent','Использует самостоятельно'],['realLife','Использует в реальной жизни']];
 export const SKILLS=[['understanding','Понимание'],['actions','Действия'],['imitation','Подражание'],['sounds','Звукоподражания'],['words','Слова'],['phrases','Сочетания слов'],['dialogue','Диалог']];
 
@@ -28,7 +38,7 @@ export function createSpeechProfile(getState,save){
  const write=patch=>{const prior=getState().speechProfile;getState().speechProfile={...read(),...patch};if(!save()){getState().speechProfile=prior;throw Error('Не удалось сохранить настройки на устройстве');}window.dispatchEvent(new Event('matvey:profile'));};
  const valid=p=>{
   if(!p||p.version!==1||!Number.isInteger(p.level)||p.level<1||p.level>6)throw Error('Неверный профиль');
-  const result={...defaults(),level:p.level,suggestions:!!p.suggestions,bubbleMode:['touch','attempt','command'].includes(p.bubbleMode)?p.bubbleMode:'touch'};
+  const result={...defaults(),level:p.level,suggestions:!!p.suggestions,busLight:!!p.busLight,busMode:['touch','attempt','command'].includes(p.busMode)?p.busMode:'touch',bubbleMode:['touch','attempt','command'].includes(p.bubbleMode)?p.bubbleMode:'touch'};
   for(const [key] of SKILLS)if(Number.isInteger(p.skills?.[key])&&p.skills[key]>=1&&p.skills[key]<=6)result.skills[key]=p.skills[key];
   result.disabled=VOCABULARY.filter(v=>p.disabled?.includes(v.id)).map(v=>v.id);
   for(const v of VOCABULARY){

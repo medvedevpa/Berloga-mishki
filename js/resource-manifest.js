@@ -12,6 +12,28 @@ export const RESOURCE_PACKS={
       "sha256": "d68e34c882d47a646f19c9522cf058b9ea496778f5285f1c99f6ad01ecc8a3e3"
     }
   ],
+  "bus": [
+    {
+      "path": "optional/bus/bus-v18.glb",
+      "bytes": 1135936,
+      "sha256": "acbb81a453fa170c0a1e3bd91c6b2943b486d6728fb76ee645acf183f24650d8"
+    },
+    {
+      "path": "optional/bus/fox-v18.glb",
+      "bytes": 829520,
+      "sha256": "7984ab0318bc30989ccd6c836ec88fa1e9eea6c3a0cb0cdb434eb9f7de77d778"
+    },
+    {
+      "path": "optional/bus/rabbit-v18.glb",
+      "bytes": 774612,
+      "sha256": "05ad90948acb765839f01a7eaf6995080ecd8435cc1889e52275455149385621"
+    },
+    {
+      "path": "optional/bus/route-v18.glb",
+      "bytes": 9846460,
+      "sha256": "56f25a60040ef738a81fabc7f8aa5b33faff74a5a2dcb7991d57740b5740b2e3"
+    }
+  ],
   "models": [
     {
       "path": "assets/models/berry-v15.glb",

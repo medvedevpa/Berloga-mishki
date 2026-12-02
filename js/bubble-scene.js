@@ -1,4 +1,4 @@
-import * as THREE from './vendor/three.min.js?v=17';
+import * as THREE from './vendor/three.min.js?v=18';
 // Real-time iridescent spheres; canonical Matvey remains the approved illustration.
 export class BubbleWorld{
  constructor(container,{onLost=()=>{}}={}){

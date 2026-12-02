@@ -1,7 +1,7 @@
 # Synthetic QA audio
 
-These two WAVs are generated Russian words, not recordings of any person or child.
-Generator: eSpeak NG 1.51, `-v ru -s 115 -w OUTPUT.wav 'ещё'` / `'нет'`.
+These three WAVs are generated Russian words, not recordings of any person or child.
+Generator: eSpeak NG 1.51, `-v ru -s 115 -w OUTPUT.wav 'ещё'` / `'нет'` / `'би би'` (V18).
 The mono PCM output is linearly resampled to 48 kHz and padded with 600 ms silence
 before and 1000 ms after the word for repeatable capture/VAD tests.
 
