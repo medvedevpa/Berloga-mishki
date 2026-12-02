@@ -1,6 +1,6 @@
 # Передача разработки
 
-Обновлено: 2026-12-02. Репозиторий `medvedevpa/Berloga-mishki`, ветка `main`. База V17 — коммит V16 `5bbc689`. Точный статус выпуска и проверки — [docs/releases/V17.md](docs/releases/V17.md).
+Обновлено: 2026-12-02. Репозиторий `medvedevpa/Berloga-mishki`, ветка `main`. База V17 — коммит V16 `5bbc689`. Код V17 `c6eac2de9d4c4e1b167ea74df626d6a6ee085d58` опубликован через GitHub Pages (Actions 46881355584 завершён успешно). Точный статус выпуска и проверки — [docs/releases/V17.md](docs/releases/V17.md).
 
 ## Сначала прочитать
 
