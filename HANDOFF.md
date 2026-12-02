@@ -1,6 +1,6 @@
 # Передача разработки
 
-Обновлено: 2026-12-02. Репозиторий `medvedevpa/Berloga-mishki`, ветка `main`. Текущая версия — V18.0, база V17 `6c52035095c4b2b9756daa53553c2a3c8dba5532`. Код, результаты и отдельный статус публикации — [docs/releases/V18.md](docs/releases/V18.md). Исторический выпуск V17 — [docs/releases/V17.md](docs/releases/V17.md).
+Обновлено: 2026-12-02. Репозиторий `medvedevpa/Berloga-mishki`, ветка `main`. Текущая версия — V18.0, код `bea3889` опубликован через GitHub Pages (Actions 46932592459: success), база V17 `6c52035095c4b2b9756daa53553c2a3c8dba5532`. Код, результаты и отдельный статус публикации — [docs/releases/V18.md](docs/releases/V18.md). Исторический выпуск V17 — [docs/releases/V17.md](docs/releases/V17.md).
 
 ## Сначала прочитать
 
