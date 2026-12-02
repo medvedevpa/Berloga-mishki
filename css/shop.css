@@ -2,3 +2,5 @@
 #shopChoices img{display:block;width:75px;height:65px;object-fit:contain;margin:auto}.shop-flat-toy{background:#fff4d5;padding:6px;max-height:90px;object-fit:contain}
 #shopChoices{flex-wrap:nowrap}#shopChoices button{flex:1;min-width:0;max-width:115px;border-radius:20px;padding:7px;font-size:17px}#shopChoices img{width:60px;height:50px}
 #shopView[data-stage=playing] .shop-flat-toy{animation:shop-roll 2s ease-in-out}#shopView[data-stage=playing][data-toy=plane] .shop-flat-toy{animation:shop-fly 2s ease-in-out}#shopView[data-stage=playing][data-toy=block] .shop-flat-toy{animation:shop-stack 2s forwards}@keyframes shop-roll{50%{transform:translateX(90%) rotate(35deg)}}@keyframes shop-fly{50%{transform:translateY(-120%) rotate(-12deg)}}@keyframes shop-stack{to{transform:translateY(-55%)}}@media(prefers-reduced-motion:reduce){.shop-flat-toy{animation:none!important}}
+
+.shop-tray{display:flex;align-items:center;gap:8px}#shopChoices{flex:1}#shopChoices img{max-width:100%}#shopNext{flex:none}

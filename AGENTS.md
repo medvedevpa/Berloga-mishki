@@ -53,4 +53,4 @@ package.json 18.0.0, js/release/v18/, css/stylesheet-v18-*. Начинать с 
 
 Лавка: js/shop-game.js (состояния), shop-scene.js (3D), shop-data.js (игрушки/целые просьбы), css/shop.css. Шесть игрушек, 2/3 одновременно, родительский поднабор, touch/attempt/command; один общий SpeechSession. Новые оригинальные GLB — optional/shop, исходник tools/build-shop.py; заяц V15 и автобус V18 переиспользуются без изменения. Подробности, измерения и статус публикации — docs/releases/V19.md и docs/SHOP_ARCHITECTURE.md. Физические iPhone/детская речь не проверены.
 
-Текущая версия V19.0.0: начинать с HANDOFF и docs/releases/V19.md, затем SHOP_ARCHITECTURE.md. Сборка npm run build, models:shop генерирует только новые GLB. После публикации *-v19.glb не перезаписывать, новые изменения требуют новых URL. Общий SpeechSession обязателен.
+Текущая версия V19.0.1: начинать с HANDOFF и docs/releases/V19.md, затем SHOP_ARCHITECTURE.md. Сборка npm run build, models:shop генерирует только новые GLB. После публикации *-v19.glb не перезаписывать, новые изменения требуют новых URL. Общий SpeechSession обязателен.

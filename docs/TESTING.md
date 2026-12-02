@@ -65,3 +65,5 @@ MATVEY_TEST_URL=http://localhost:8765 CHROMIUM_PATH=/usr/bin/chromium MATVEY_TES
 V19: tests/shop.cjs — настоящий цикл с проверкой прикрепления к лапе/20 нажатиями/пятью ширинами; shop-asr.cjs — реальный декодер/две просьбы/отрицание; shop-mic.cjs — реальный микрофонный тракт и повторная просьба с тем же model, затем attempt после выбора; shop-safety.cjs — все шесть игрушек/2 выбора/offline/context loss; upgrade-v19.cjs — V18→V19 с сохранением данных. measure-shop.cjs отдельно снимает RSS до сцены/со сценой/с Vosk/после выхода и heartbeat. Использовать Cloud CHROMIUM_PATH=/usr/bin/chromium MATVEY_TEST_MOTION=reduce MATVEY_TEST_URL=http://localhost:8779 npm test. Синтетические проверки не подтверждают детскую точность.
 
 Необязательный capture-shop.cjs снимает настоящий 3D-экран на двух ширинах и штатно ставит игру на паузу в момент прикрепления к лапе. Скриншот не является физическим плейтестом.
+
+MATVEY_SHOP_WEBGL=1 node tests/shop-safety.cjs дополнительно проверяет все шесть действий именно в 3D; основной прогон проверяет облегчение. shop.cjs проверяет стрелку второго подноса.

@@ -18,7 +18,7 @@ const root=path.resolve(__dirname,'..'),site=fs.mkdtempSync(path.join(os.tmpdir(
  while(Date.now()<deadline){ready=await p.evaluate(async()=>{
   const controller=navigator.serviceWorker.controller;if(!controller)return false;
   const version=await new Promise(resolve=>{const channel=new MessageChannel(),timer=setTimeout(()=>resolve(''),400);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data)};controller.postMessage({type:'MATVEY_VERSION'},[channel.port2]);});
-  if(version!=='matvey-v19-shop-1')return false;const reg=await navigator.serviceWorker.ready;return reg.active.state==='activated'&&!(await caches.keys()).includes('matvey-v18-bus-1');
+  if(version!=='matvey-v19-shop-2')return false;const reg=await navigator.serviceWorker.ready;return reg.active.state==='activated'&&!(await caches.keys()).includes('matvey-v18-bus-1');
  });if(ready)break;await p.waitForTimeout(100);}
  if(!ready)console.log('UPGRADE DIAGNOSTIC',await p.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();return {keys:await caches.keys(),active:r?.active?.state,installing:r?.installing?.state,waiting:r?.waiting?.state,status:document.getElementById('appUpdateStatus').textContent}}));assert(ready);await p.context().setOffline(true);await p.goto(origin);await p.waitForFunction(()=>!!window.__speechProfile);await p.evaluate(()=>window.__matveyVoice.ready);
  assert.equal(await p.evaluate(()=>window.__sp.S().stars),23);assert.equal(await p.evaluate(()=>window.__matveyReview.get().cow.note),'synthetic QA note');assert.equal(await p.evaluate(()=>window.__speechProfile.read().level),4);assert.equal(await p.evaluate(()=>window.__matveyVoice.plan('ЕЩЕ!')[0].kind),'clip');
