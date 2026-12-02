@@ -12,6 +12,28 @@ export const RESOURCE_PACKS={
       "sha256": "d68e34c882d47a646f19c9522cf058b9ea496778f5285f1c99f6ad01ecc8a3e3"
     }
   ],
+  "shop": [
+    {
+      "path": "assets/models/bunny-chef-v15.glb",
+      "bytes": 1701748,
+      "sha256": "b099c1aa16bffb6a954817e3637f91f5332e5f96ddf4ef5df50543b7a29d0920"
+    },
+    {
+      "path": "optional/bus/bus-v18.glb",
+      "bytes": 1135936,
+      "sha256": "acbb81a453fa170c0a1e3bd91c6b2943b486d6728fb76ee645acf183f24650d8"
+    },
+    {
+      "path": "optional/shop/shop-v19.glb",
+      "bytes": 284764,
+      "sha256": "ff01115b56499cfab7c08d1b8e4c025407d0fe889d2fc14e2ebb810b7c60ae24"
+    },
+    {
+      "path": "optional/shop/toys-v19.glb",
+      "bytes": 524464,
+      "sha256": "8bce3c9dad73ee5e750f701f54d9e079e1aa6ada0da83b7c405ae402bcbc0a38"
+    }
+  ],
   "bus": [
     {
       "path": "optional/bus/bus-v18.glb",

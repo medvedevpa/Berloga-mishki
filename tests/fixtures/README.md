@@ -8,3 +8,5 @@ before and 1000 ms after the word for repeatable capture/VAD tests.
 Passing these fixtures checks software wiring, expected-command filtering and
 local processing. It says nothing about recognition accuracy for a real child.
 No eSpeak executable or GPL program library is bundled with the application.
+
+V19: synthetic-shop-ball/plane/negative.wav — eSpeak NG ru, 115 wpm; фразы «дай мяч», «самолёт», «не хочу автобус», PCM48k mono с padding .6/1 с. Это не человеческие записи.

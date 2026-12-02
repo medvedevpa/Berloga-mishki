@@ -31,5 +31,5 @@ export async function installPack(id,{signal,onProgress=()=>{}}={}){
  }
  return packStatus(id);
 }
-export async function removePack(id){const cache=await caches.open(OPTIONAL_CACHE);for(const f of RESOURCE_PACKS[id]||[])await cache.delete(resourceURL(f.path));}
+export async function removePack(id){const cache=await caches.open(OPTIONAL_CACHE);for(const f of RESOURCE_PACKS[id]||[]){if(id==='shop'&&!f.path.startsWith('optional/shop/'))continue;await cache.delete(resourceURL(f.path));}}
 export {RESOURCE_PACKS};

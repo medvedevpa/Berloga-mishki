@@ -1,0 +1,14 @@
+{
+  "environment": "Linux Chromium software WebGL, 390x900 reduced motion, scene loaded, shared Vosk model startup (no microphone); RSS all renderer processes, not pure model memory; no physical phone",
+  "beforeKiB": 218536,
+  "sceneKiB": 302160,
+  "asrKiB": 587024,
+  "peakKiB": 757068,
+  "exitKiB": 322752,
+  "startup": {
+    "ms": 4995.69999999553,
+    "ticks": 227,
+    "maxGap": 114.29999999701977
+  },
+  "workerReleased": true
+}

@@ -43,8 +43,14 @@
 
 Проверки: npm test, отдельно npm run test:v17 и tests/upgrade-v17.cjs; инструкции — docs/TESTING.md. Не заменять реальные ASR-проверки искусственно успешным callback. Синтетические QA-фикстуры явно обозначать. Все будущие игры — пока только ROADMAP, без параллельной массовой разработки.
 
-## V18 — действующая версия
+## V18 — исторический выпуск
 
 package.json 18.0.0, js/release/v18/, css/stylesheet-v18-*. Начинать с HANDOFF и docs/releases/V18.md. Автобус: docs/BUS_ARCHITECTURE.md; исходники js/bus-game.js, js/bus-scene.js, css/bus.css; модели — npm run models:bus (Blender 4.3), отдельный optional/bus. Не регенерировать старые V15-модели. Проверки автобуса — npm run test:bus; полный набор — npm test. Использовать единственную SpeechSession пузырей, не создавать второй Vosk. Сохранить default touch и экспериментальную маркировку ASR. Итоговый статус публикации, реальные измерения и непроверенные устройства — V18.md.
 
 Опубликованные optional/bus/*-v18.glb неизменяемы. Для следующей графической редакции нужны новые URL и активный manifest; не рассчитывать на очистку optional cache пользователя.
+
+## V19 — «Зайчик, дай мяч!»
+
+Лавка: js/shop-game.js (состояния), shop-scene.js (3D), shop-data.js (игрушки/целые просьбы), css/shop.css. Шесть игрушек, 2/3 одновременно, родительский поднабор, touch/attempt/command; один общий SpeechSession. Новые оригинальные GLB — optional/shop, исходник tools/build-shop.py; заяц V15 и автобус V18 переиспользуются без изменения. Подробности, измерения и статус публикации — docs/releases/V19.md и docs/SHOP_ARCHITECTURE.md. Физические iPhone/детская речь не проверены.
+
+Текущая версия V19.0.0: начинать с HANDOFF и docs/releases/V19.md, затем SHOP_ARCHITECTURE.md. Сборка npm run build, models:shop генерирует только новые GLB. После публикации *-v19.glb не перезаписывать, новые изменения требуют новых URL. Общий SpeechSession обязателен.

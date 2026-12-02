@@ -1,3 +1,4 @@
+import {TOYS} from './shop-data.js';
 import {SPEECH_LEVELS,SKILLS,VOCABULARY,OBSERVATION_STATES} from './vocabulary.js';
 import {packStatus,installPack,removePack,packBytes,megabytes} from './resources.js';
 export function initSpeechParent({profile,game,settings,save}){
@@ -9,7 +10,7 @@ export function initSpeechParent({profile,game,settings,save}){
  const observation=$('speechObservations');for(const [id,label]of OBSERVATION_STATES){const row=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.dataset.observation=id;input.onchange=()=>{const p=profile.read();safe(()=>profile.write({observations:{...p.observations,[selected]:{...p.observations[selected],[id]:input.checked}}}));};row.append(input,document.createTextNode(label));observation.append(row);}
  function safe(fn){try{fn();}catch(e){message(e.message);}}
  function render(){
-  const p=profile.read();for(const id of ['picnicLevel','worldLevel']){const el=$(id);if(el.options.length!==6)el.replaceChildren(...SPEECH_LEVELS.map((label,i)=>new Option((i+1)+'. '+label,String(i+1))));el.value=String(profile.level('words'));}$('speechLevel').value=String(p.level);$('speechSuggestions').checked=p.suggestions;$('bubbleMode').value=p.bubbleMode||'touch';$('busMode').value=p.busMode||'touch';$('busLight').checked=!!p.busLight;
+  const p=profile.read();for(const id of ['picnicLevel','worldLevel']){const el=$(id);if(el.options.length!==6)el.replaceChildren(...SPEECH_LEVELS.map((label,i)=>new Option((i+1)+'. '+label,String(i+1))));el.value=String(profile.level('words'));}$('speechLevel').value=String(p.level);$('speechSuggestions').checked=p.suggestions;$('bubbleMode').value=p.bubbleMode||'touch';$('busMode').value=p.busMode||'touch';$('shopMode').value=p.shopMode||'touch';$('shopCount').value=String(p.shopCount===2?2:3);$('shopLight').checked=!!p.shopLight;$('shopExpand').checked=p.shopExpand!==false;document.querySelectorAll('[data-shop-toy]').forEach(e=>e.checked=!p.shopToys||p.shopToys.includes(e.dataset.shopToy));$('busLight').checked=!!p.busLight;
   skills.querySelectorAll('select').forEach(el=>el.value=String(p.skills[el.dataset.skill]||0));
   $('speechSimplify').textContent=profile.simpler()?'Вернуть обычные подсказки':'Сделать подсказки проще до перезапуска';
   $('speechVariants').value=(p.variants[selected]||[]).join(', ');$('speechVariantConfirm').checked=false;$('speechEnabled').checked=!p.disabled.includes(selected);$('speechReviewed').checked=p.review[selected]==='approved';
@@ -30,19 +31,21 @@ export function initSpeechParent({profile,game,settings,save}){
   if(values.length>8||values.some(s=>!/^[а-яё -]{1,40}$/i.test(s))){message('До 8 коротких вариантов русскими буквами через запятую.');return;}
   const p=profile.read();safe(()=>{profile.write({variants:{...p.variants,[selected]:values}});message('Варианты сохранены. Наличие варианта в словаре модели не гарантируется.');});
  };
+ TOYS.forEach(t=>{const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.dataset.shopToy=t.id;c.checked=true;c.onchange=()=>safe(()=>{const ids=[...document.querySelectorAll('[data-shop-toy]:checked')].map(e=>e.dataset.shopToy);if(ids.length<2){c.checked=true;return;}profile.write({shopToys:ids});window.__shop?.pause()});label.append(c,document.createTextNode(t.name));$('shopToySettings').append(label)});
+ for(const id of ['shopMode','shopCount','shopLight','shopExpand'])$(id).onchange=()=>safe(()=>{window.__shop?.pause();profile.write({[id]:id==='shopCount'?+$(id).value:(id==='shopLight'||id==='shopExpand')?$(id).checked:$(id).value})});
  $('busLight').onchange=()=>safe(()=>profile.write({busLight:$('busLight').checked}));
  $('busMode').onchange=()=>{window.__bus?.pause?.();safe(()=>profile.write({busMode:$('busMode').value}));};
  $('bubbleMode').onchange=()=>safe(()=>{game.pause();profile.write({bubbleMode:$('bubbleMode').value});message('Режим пузырей сохранён. Микрофон включается только в выбранном звуковом режиме после подсказки.');});
  $('speechPauseMs').value=String(settings().speechRepeatPauseMs??650);
  $('speechPauseMs').onchange=()=>{settings().speechRepeatPauseMs=+$('speechPauseMs').value;save();};
- async function resources(){for(const id of ['speech','models','bus']){const state=await packStatus(id);$(id+'PackStatus').textContent=(state.complete?'Готово офлайн · ':'Доступно на устройстве '+megabytes(state.bytes)+' из ')+megabytes(packBytes(id));}}
- for(const id of ['speech','models','bus']){
+ async function resources(){for(const id of ['speech','models','bus','shop']){const state=await packStatus(id);$(id+'PackStatus').textContent=(state.complete?'Готово офлайн · ':'Доступно на устройстве '+megabytes(state.bytes)+' из ')+megabytes(packBytes(id));}}
+ for(const id of ['speech','models','bus','shop']){
   $(id+'PackDownload').onclick=async()=>{
    if(download)return;game.pause();download=new AbortController();$('packCancel').hidden=false;
-   for(const name of ['speech','models','bus']){$(name+'PackDownload').disabled=true;$(name+'PackRemove').disabled=true;}
+   for(const name of ['speech','models','bus','shop']){$(name+'PackDownload').disabled=true;$(name+'PackRemove').disabled=true;}
    try{await installPack(id,{signal:download.signal,onProgress:(done,total)=>{$(id+'PackStatus').textContent=megabytes(done)+' / '+megabytes(total);}});message('Набор проверен и сохранён для работы без сети.');}
    catch(error){message(error.name==='AbortError'?'Загрузка отменена. Уже проверенные файлы сохранены.':error.message);}
-   finally{download=null;$('packCancel').hidden=true;for(const name of ['speech','models','bus']){$(name+'PackDownload').disabled=false;$(name+'PackRemove').disabled=false;}resources();}
+   finally{download=null;$('packCancel').hidden=true;for(const name of ['speech','models','bus','shop']){$(name+'PackDownload').disabled=false;$(name+'PackRemove').disabled=false;}resources();}
   };
   $(id+'PackRemove').onclick=async()=>{if(download)return;game.pause();if(id==='speech'){game.session.stop(true);await new Promise(resolve=>{const r=indexedDB.deleteDatabase('/vosk');r.onsuccess=r.onerror=r.onblocked=resolve;});}await removePack(id);message('Удалён только скачанный набор. Настройки и ваши голосовые записи сохранены.');resources();};
  }

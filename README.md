@@ -2,7 +2,11 @@
 
 Автономная семейная PWA: красивые игровые действия, короткие речевые модели и совместная игра с настоящими предметами. Для дошкольного возраста; приложение не диагностирует и не заменяет специалистов.
 
-[Опубликованное приложение V18](https://medvedevpa.github.io/Berloga-mishki/release-v18.html#bus). Статус публикации и проверок — [docs/releases/V18.md](docs/releases/V18.md).
+[Приложение V19](https://medvedevpa.github.io/Berloga-mishki/release-v19.html#shop). Статус публикации и проверок — [docs/releases/V19.md](docs/releases/V19.md).
+
+## V19 — Лавка игрушек
+
+[Зайчик, дай мяч!](https://medvedevpa.github.io/Berloga-mishki/release-v19.html#shop). Выбор, просьба, передача и игра с шестью игрушками. Режимы и набор — в родительской панели. [Отчёт V19](docs/releases/V19.md).
 
 ## V18 — Автобус Матвея
 

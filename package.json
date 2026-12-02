@@ -1,10 +1,10 @@
 {
   "name": "matvey-speech-play",
-  "version": "18.0.0",
+  "version": "19.0.0",
   "private": true,
   "description": "Buildless offline family games. Dependencies are only for development checks.",
   "scripts": {
-    "test": "node tests/smoke.cjs && node tests/regression.cjs && node tests/picnic.cjs && node tests/picnic-fallback.cjs && node tests/world-games.cjs && node tests/voice.cjs && node tests/v17.cjs && node tests/upgrade-v18.cjs && node tests/bus.cjs && node tests/bus-voice.cjs && node tests/bus-safety.cjs && node tests/bus-input.cjs",
+    "test": "node tests/smoke.cjs && node tests/regression.cjs && node tests/picnic.cjs && node tests/picnic-fallback.cjs && node tests/world-games.cjs && node tests/voice.cjs && node tests/v17.cjs && node tests/upgrade-v19.cjs && node tests/bus.cjs && node tests/bus-voice.cjs && node tests/bus-safety.cjs && node tests/bus-input.cjs && node tests/shop.cjs && node tests/shop-asr.cjs && node tests/shop-safety.cjs && node tests/shop-mic.cjs",
     "cache": "python3 tools/update-cache.py",
     "vendor:three": "node tools/vendor-three.cjs",
     "build": "node tools/build-release.cjs",
@@ -12,7 +12,9 @@
     "test:voice": "node tests/voice.cjs",
     "test:v17": "node tests/v17.cjs",
     "test:bus": "node tests/bus.cjs && node tests/bus-voice.cjs && node tests/bus-safety.cjs && node tests/bus-input.cjs",
-    "models:bus": "blender -b -t 2 --python tools/build-bus.py"
+    "models:bus": "blender -b -t 2 --python tools/build-bus.py",
+    "test:shop": "node tests/shop.cjs && node tests/shop-asr.cjs && node tests/shop-safety.cjs && node tests/shop-mic.cjs",
+    "models:shop": "blender -b -t 2 --python tools/build-shop.py"
   },
   "devDependencies": {
     "playwright": "^1.58.0",
