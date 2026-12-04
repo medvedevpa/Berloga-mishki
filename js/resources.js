@@ -31,5 +31,18 @@ export async function installPack(id,{signal,onProgress=()=>{}}={}){
  }
  return packStatus(id);
 }
-export async function removePack(id){const cache=await caches.open(OPTIONAL_CACHE);for(const f of RESOURCE_PACKS[id]||[]){if(id==='shop'&&!f.path.startsWith('optional/shop/'))continue;await cache.delete(resourceURL(f.path));}}
+export async function removePack(id){
+ const cache=await caches.open(OPTIONAL_CACHE);
+ const retained=new Set();
+ // A complete sibling pack must still work on the next offline launch.
+ for(const [name,files] of Object.entries(RESOURCE_PACKS)){
+  if(name!==id&&files.some(f=>RESOURCE_PACKS[id]?.some(g=>g.path===f.path))&&(await packStatus(name)).complete){
+   files.forEach(f=>retained.add(f.path));
+  }
+ }
+ for(const file of RESOURCE_PACKS[id]||[]){
+  if((id==='shop'||id==='house')&&!file.path.startsWith('optional/'+id+'/'))continue;
+  if(!retained.has(file.path))await cache.delete(resourceURL(file.path));
+ }
+}
 export {RESOURCE_PACKS};

@@ -1,0 +1,15 @@
+{
+  "environment": "Linux Chromium software WebGL, 390x844 reduced motion. RSS sum of all renderer processes of this test browser, including page, model download/extraction and shared Worker startup. No microphone and no physical device. Sample interval 150 ms. Values are sampled process memory, not pure model memory or guaranteed peak.",
+  "beforeKiB": 248840,
+  "sceneKiB": 328972,
+  "asrKiB": 631672,
+  "peakKiB": 879836,
+  "phoneKiB": 637844,
+  "exitKiB": 365796,
+  "startup": {
+    "ms": 3700.6999999997206,
+    "ticks": 168,
+    "maxGap": 212.10000000009313
+  },
+  "workerReleased": true
+}

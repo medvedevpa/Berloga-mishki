@@ -87,5 +87,27 @@ export const RESOURCE_PACKS={
       "bytes": 871128,
       "sha256": "448549b2f2e4c02a64139c38b3f01156bfef217b0e0306f4061968b89cde8413"
     }
+  ],
+  "house": [
+    {
+      "path": "optional/house/house-v20.glb",
+      "bytes": 2151444,
+      "sha256": "c4e5be28faa813481b01353ba94a5577020f0451522fe000465cfafaa6784977"
+    },
+    {
+      "path": "optional/house/guests-v20.glb",
+      "bytes": 2531384,
+      "sha256": "cf24a7343ac0660f49174efb4b0bda7d314c98a26e9e0c18cdf4df2396f902c2"
+    },
+    {
+      "path": "optional/shop/toys-v19.glb",
+      "bytes": 524464,
+      "sha256": "8bce3c9dad73ee5e750f701f54d9e079e1aa6ada0da83b7c405ae402bcbc0a38"
+    },
+    {
+      "path": "optional/bus/bus-v18.glb",
+      "bytes": 1135936,
+      "sha256": "acbb81a453fa170c0a1e3bd91c6b2943b486d6728fb76ee645acf183f24650d8"
+    }
   ]
 };

@@ -1,10 +1,11 @@
+import {HOUSE_PHRASES} from './house-data.js';
 import {TOYS} from './shop-data.js';
 import {FOODS,STEPS} from './picnic-data.js';
 import {WORLD_GAMES} from './world-games-data.js';
 import {normalizePhrase,cleanPhrase,sentenceParts} from './local-voice.js';
 import {VOCABULARY} from './vocabulary.js';
 
-export const VOICE_GROUPS=[['starter','Быстрый старт · 24 реплики'],['speech','Речевые подсказки'],['words','Слова и звуки'],['cards','Живые карточки'],['games','Реплики 3D-игр'],['more','Приключения и мини-игры'],['missing','Игра прозвучала без записи'],['custom','Мои фразы'],['saved','Все мои записи']];
+export const VOICE_GROUPS=[['starter','Быстрый старт · 24 реплики'],['speech','Речевые подсказки'],['words','Слова и звуки'],['cards','Живые карточки'],['games','Реплики 3D-игр'],['house','В гости к Матвею · домик и телефон'],['more','Приключения и мини-игры'],['missing','Игра прозвучала без записи'],['custom','Мои фразы'],['saved','Все мои записи']];
 export function buildVoiceCatalogue(library){
  const rows=[],seen=new Set(),lesson=window.MATVEY_LESSON_DATA,data=window.MATVEY_GAME_DATA;
  const add=(w,e='🎙️',group='words')=>{
@@ -12,6 +13,7 @@ export function buildVoiceCatalogue(library){
   if(k&&!seen.has(id)){seen.add(id);rows.push({k,w:cleanPhrase(w),e,group});}
  };
  const sentences=(text,e,group)=>sentenceParts(text).forEach(t=>add(t,e,group));
+ HOUSE_PHRASES.forEach(line=>{add(line,'🎙️','house');sentences(line,'🎙️','house')});
  ['Привет!','Что ты хочешь?','На, держи!','Ещё?','Всё?','Пока!'].forEach(text=>sentences(text,'🎙️','speech'));TOYS.forEach(a=>{sentences(a.action,'🎙️','speech');TOYS.filter(b=>b.id!==a.id).forEach(b=>sentences(a.name+' или '+b.name+'?','🎙️','speech'))});
  VOCABULARY.forEach(v=>[...v.models,...Object.values(v.contexts||{}).flat()].filter(text=>!text.includes('{')).forEach(text=>sentences(text,'🎙️','speech')));
  ['ДАЙ','НА','ЕЩЁ','МОЙ','МЕШАЙ','ЛЕЙ','САЖАЙ','ЗАКРОЙ','ОП','КАП-КАП','ТУК-ТУК','АМ-АМ','ТУ-ТУ','МЕШ-МЕШ','Молодец!','Ура!','Получилось!','Давай дальше!','Я тебя услышала!','Спасибо!','ДА','НЕТ','Привет!','Пока-пока!'].forEach(w=>add(w,'🌟','starter'));

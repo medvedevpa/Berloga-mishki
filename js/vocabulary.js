@@ -1,3 +1,4 @@
+import {HOUSE_MODELS} from './house-data.js';
 // Stable public content only. Personal variants and observations belong to the local profile.
 export const SPEECH_LEVELS=['Понимание, действия и жесты','Звукоподражания','Отдельные слова','Два слова вместе','Короткие предложения','Простые диалоги'];
 const unit=(id,ru,category,fn,models,games,real,image,animation)=>({id,ru,category,function:fn,complexity:models.findIndex(Boolean)+1,models,simple:models[2],expanded:models[4],games,real,assets:{image,animation},audioKeys:[ru],parentVariants:[],review:'unreviewed',enabled:true});
@@ -26,6 +27,7 @@ VOCABULARY.push(unit('transport.bus','автобус','транспорт','на
 VOCABULARY[0].contexts={bus:['Прокатимся ещё.','Би-би!','Ещё!','Ещё поездка.','Хочу ещё прокатиться.','Поедем ещё? Да!']};
 VOCABULARY[0].commandForms=['ещё пузыри','дай ещё','хочу ещё','я хочу ещё пузыри'];
 for(const [id,n,sound] of [['ball','мяч','Бом!'],['bus','автобус','Би-би!'],['plane','самолёт','У-у!'],['car','машинку','Бр-р!'],['block','кубик','Тук!'],['train','паровоз','Ту-ту!']])VOCABULARY.push(unit('toy.'+id,n,'игрушки','просьба',['Покажи '+n+'.',sound,n+'.','Дай '+n+'.','Хочу '+n+'.','Зайчик, дай '+n+'. На, держи!'],['shop'],'Предложите две настоящие игрушки и примите жест, звук или слово.','assets/animal-rabbit.webp','give'));
+for(const [id,models]of Object.entries(HOUSE_MODELS))VOCABULARY.push(unit(id,{'house.knock':'тук-тук','house.open':'открой','house.greet':'привет','house.enter':'заходи','house.call':'алло','house.yes':'да','house.no':'нет','house.bye':'пока','house.more':'ещё','house.give':'дай'}[id],'общение','диалог',models,['visit','phone'],'Поздоровайтесь с игрушкой, позвоните ей и помашите на прощание.','assets/bear-hero.webp','social'));
 const byId=new Map(VOCABULARY.map(v=>[v.id,v]));
 export const vocabularyEntry=id=>byId.get(id);
 export const speechModel=(id,level=3,vars={})=>{const entry=byId.get(id);return ((entry?.contexts?.[vars.game]||entry?.models)?.[Math.max(0,Math.min(5,level-1))]||entry?.ru||'').replace(/\{(\w+)\}/g,(_,key)=>vars[key]||'предмет');};
@@ -39,7 +41,7 @@ export function createSpeechProfile(getState,save){
  const write=patch=>{const prior=getState().speechProfile;getState().speechProfile={...read(),...patch};if(!save()){getState().speechProfile=prior;throw Error('Не удалось сохранить настройки на устройстве');}window.dispatchEvent(new Event('matvey:profile'));};
  const valid=p=>{
   if(!p||p.version!==1||!Number.isInteger(p.level)||p.level<1||p.level>6)throw Error('Неверный профиль');
-  const result={...defaults(),level:p.level,suggestions:!!p.suggestions,busLight:!!p.busLight,shopMode:['touch','attempt','command'].includes(p.shopMode)?p.shopMode:'touch',shopLight:!!p.shopLight,shopExpand:p.shopExpand!==false,shopCount:p.shopCount===2?2:3,shopToys:Array.isArray(p.shopToys)?p.shopToys.filter(x=>['ball','bus','plane','car','block','train'].includes(x)):undefined,busMode:['touch','attempt','command'].includes(p.busMode)?p.busMode:'touch',bubbleMode:['touch','attempt','command'].includes(p.bubbleMode)?p.bubbleMode:'touch'};
+  const result={...defaults(),level:p.level,suggestions:!!p.suggestions,busLight:!!p.busLight,houseMode:['touch','attempt','command'].includes(p.houseMode)?p.houseMode:'touch',houseLight:!!p.houseLight,houseGuests:Array.isArray(p.houseGuests)&&p.houseGuests.some(x=>['bunny','fox','duck'].includes(x))?[...new Set(p.houseGuests.filter(x=>['bunny','fox','duck'].includes(x)))]:['bunny','fox','duck'],houseMuted:Array.isArray(p.houseMuted)?p.houseMuted.filter(x=>typeof x==='string'&&x.length<=180).slice(0,500):[],shopMode:['touch','attempt','command'].includes(p.shopMode)?p.shopMode:'touch',shopLight:!!p.shopLight,shopExpand:p.shopExpand!==false,shopCount:p.shopCount===2?2:3,shopToys:Array.isArray(p.shopToys)?p.shopToys.filter(x=>['ball','bus','plane','car','block','train'].includes(x)):undefined,busMode:['touch','attempt','command'].includes(p.busMode)?p.busMode:'touch',bubbleMode:['touch','attempt','command'].includes(p.bubbleMode)?p.bubbleMode:'touch'};
   for(const [key] of SKILLS)if(Number.isInteger(p.skills?.[key])&&p.skills[key]>=1&&p.skills[key]<=6)result.skills[key]=p.skills[key];
   result.disabled=VOCABULARY.filter(v=>p.disabled?.includes(v.id)).map(v=>v.id);
   for(const v of VOCABULARY){

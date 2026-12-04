@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Играем и говорим — Мишка Матвей</title>
 <meta name="theme-color" content="#79c85d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Мишка Матвей"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./icon-192.png">
-<link rel="stylesheet" href="css/stylesheet-v19-8daff5820a.css">
+<link rel="stylesheet" href="css/stylesheet-v20-69dc06a7a0.css">
 </head>
 <body>
 
@@ -24,7 +24,8 @@
     </div>
     <section class="world-catalog" aria-label="Игры в 3D">
  <div class="world-catalog-heading"><h2>Игры в 3D</h2><span>Бери · двигай · говори</span></div>
- <div class="world-catalog-grid"><button class="world-tile" id="shopBtn"><span class="world-cover shop-cover" aria-hidden="true"></span><div><strong>Зайчик, дай мяч!</strong><small>Выбираю · прошу · играю</small></div><b>›</b></button>
+ <div class="world-catalog-grid"><button class="world-tile" id="visitBtn"><span class="world-cover house-visit-cover" aria-hidden="true"></span><div><strong>В гости к Матвею</strong><small>Открывай дверь · встречай друзей</small></div><b>›</b></button>
+<button class="world-tile" id="phoneBtn"><span class="world-cover house-phone-cover" aria-hidden="true"></span><div><strong>Игрушечный телефон</strong><small>Алло! Привет! Как дела?</small></div><b>›</b></button><button class="world-tile" id="shopBtn"><span class="world-cover shop-cover" aria-hidden="true"></span><div><strong>Зайчик, дай мяч!</strong><small>Выбираю · прошу · играю</small></div><b>›</b></button>
   <button class="world-tile" id="busBtn"><span class="world-cover" aria-hidden="true"></span><div><strong>Автобус Матвея · 3D</strong><small>Едем, сажаем друзей, говорим</small></div><b>›</b></button>
   <button class="world-tile" id="picnicBtn"><span class="world-cover" aria-hidden="true"></span><div><strong>Лесное кафе · 3D</strong><small>Мою, мешаю, угощаю</small></div><b>›</b></button>
   <button class="world-tile" id="parcelsBtn"><span class="world-cover" aria-hidden="true"></span><div><strong>Посылки для друзей</strong><small>Кладу, закрываю, дарю · 3D</small></div><b>›</b></button>
@@ -32,7 +33,7 @@
  </div>
  <p id="gameLoadError" role="status" hidden>Игра не загрузилась. Нажмите «Обновить приложение» и попробуйте снова.</p>
 </section>
-<div class="app-update"><span>Версия 19 · Лавка игрушек</span><button id="appUpdate" type="button">Обновить приложение</button><span id="appUpdateStatus" role="status" aria-live="polite"></span></div>
+<div class="app-update"><span>Версия 20 · В гости к Матвею</span><button id="appUpdate" type="button">Обновить приложение</button><span id="appUpdateStatus" role="status" aria-live="polite"></span></div>
 <p id="picnicLoadError" role="status" hidden>Не удалось загрузить игру. Проверьте загрузку обновления и попробуйте снова.</p>
     <div class="home-actions home-actions-v6">
 
@@ -57,6 +58,18 @@
 
 
 <!-- v12: local WebGL playroom, loaded only on entry. -->
+<section id="houseScr" class="screen" hidden aria-label="В гости к Матвею">
+ <header class="house-top"><button id="houseHome" class="house-icon" aria-label="Домой">⌂</button><h1 id="houseTitle">В гости к Матвею</h1><button id="houseSwitch" class="house-icon" aria-label="Игрушечный телефон">☎&#xfe0e;</button><button class="house-icon" data-gear aria-label="Для родителей">⚙</button></header>
+ <div class="house-stage">
+  <div id="houseView"></div>
+  <div id="houseFlat"><div class="house-flat-window"></div><button id="houseFlatDoor" aria-label="Открыть дверь"><img src="assets/house-door-v20.webp" alt=""></button><img id="houseFlatGuest" alt="Гость" hidden><img id="houseFlatToy" alt="Игрушка" hidden><button id="houseFlatPhone" aria-label="Телефон"><img src="assets/house-phone-v20.webp" alt=""></button></div>
+  <div class="house-guide"><img src="assets/bear-hero.webp" alt="Мишка Матвей"><p id="houseText" aria-live="polite">Тук-тук! Кто пришёл?</p></div>
+  <div id="houseStatus" role="status" hidden></div>
+  <button id="houseEnd" aria-label="Закончить звонок" class="house-hangup" hidden>☎&#xfe0e;</button>
+ </div>
+ <div id="houseActions" aria-label="Выбери действие"></div>
+ <footer class="house-toolbar"><button id="houseReplay" class="house-icon" aria-label="Послушать ещё раз">♪</button><button id="houseRetry" class="house-icon" aria-label="Слушать голос">♩</button><button id="houseHelp" class="house-icon" aria-label="Сделать касанием">☝</button><button id="housePause" class="house-icon" aria-label="Пауза">Ⅱ</button></footer>
+</section>
 <section id="shopScr" class="screen" hidden aria-label="Зайчик, дай мяч!">
 <header class="top"><button id="shopHome" class="icon-btn" aria-label="Домой">⌂</button><strong>Зайчик, дай мяч!</strong><button class="icon-btn" data-gear aria-label="Для родителей">⚙</button></header>
 <div id="shopView"><img class="shop-bunny" src="assets/animal-rabbit.webp" alt="Зайчик с игрушками"><img class="shop-flat-toy" src="assets/bus-cover-v18.png" alt="Игрушки в облегчённом режиме"><div class="shop-counter"></div></div>
@@ -437,7 +450,7 @@
     </details>
 
     <details id="speechParentDetails">
-      <summary>Речевые подсказки и голосовые игры · V18</summary>
+      <summary>Речевые подсказки и голосовые игры</summary>
       <p>Выбирайте комфортные подсказки. Это не диагностика и не возрастная норма. Уровень речи не меняет сложность игровых действий.</p>
       <label>Общий речевой уровень<select id="speechLevel"></select></label>
       <button id="speechSimplify" class="btn ghost">Сделать подсказки проще до перезапуска</button>
@@ -451,6 +464,19 @@
       <div class="speech-resource"><strong>Речевой модуль · отдельная загрузка</strong><span id="speechPackStatus"></span><button id="speechPackDownload" class="btn ghost">Скачать речевой модуль</button><button id="speechPackRemove" class="btn ghost">Удалить речевой модуль</button></div>
       <div class="speech-resource"><strong>Подробные 3D-модели · отдельный набор</strong><span id="modelsPackStatus"></span><button id="modelsPackDownload" class="btn ghost">Скачать все 3D-модели</button><button id="modelsPackRemove" class="btn ghost">Удалить скачанный 3D-набор</button></div>
       <button id="packCancel" class="btn ghost" hidden>Отменить загрузку</button>
+      <details id="houseParent">
+        <summary>В гости к Матвею · домик и телефон</summary>
+        <fieldset><legend>Кого можно встретить и позвать</legend><div id="houseGuestSettings"></div></fieldset>
+        <label>Управление<select id="houseMode"><option value="touch">Касание</option><option value="attempt">Звуковая попытка</option><option value="command">Распознавание слов · экспериментальное</option></select></label>
+        <label>Речевые подсказки<select id="houseLevel"></select></label>
+        <label><input id="houseLight" type="checkbox"> Облегчённая графика</label>
+        <p>Выбор гостей и графики действует со следующего входа. В звуковом режиме можно ответить голосом или коснуться игрушки. Для распознавания слов скачайте речевой модуль выше.</p>
+        <label>Реплики в домике и телефоне<select id="housePhrase"></select></label>
+        <label><input id="housePhraseEnabled" type="checkbox"> Озвучивать выбранную реплику</label>
+        <button id="houseStudio" class="btn ghost">Записать реплики домика своим голосом</button>
+        <div class="speech-resource"><strong>Домик, гости и игрушки · для игры офлайн</strong><span id="housePackStatus"></span><button id="housePackDownload" class="btn ghost">Скачать домик</button><button id="housePackRemove" class="btn ghost">Удалить набор домика</button></div>
+        <p>Если захочется продолжить вместе, возьмите игрушечный телефон. Позвоните любимой игрушке, поздоровайтесь и помашите ей на прощание.</p>
+      </details>
       <details><summary>Диагностика голосового модуля</summary><pre id="speechDiagnostics">Микрофон выключен. Проверка не выполнялась.</pre><button id="speechMicTest" class="btn ghost">Проверить микрофон</button><button id="speechMicStop" class="btn ghost">Выключить микрофон</button><div class="voice-controls"><button data-speech-qa="confirmed" class="btn ghost">Верное срабатывание</button><button data-speech-qa="falseTriggers" class="btn ghost">Ложное срабатывание</button><button data-speech-qa="missed" class="btn ghost">Команда пропущена</button></div><small>Счётчики относятся к технике, не к развитию ребёнка. Распознавание не определяет, кто говорил. Для проверки ложного или пропущенного срабатывания используйте инструкцию тестирования; автоматической оценки точности нет.</small></details>
       <div class="voice-controls"><button id="speechExport" class="btn ghost">Сохранить личный профиль</button><button id="speechImportBtn" class="btn ghost">Загрузить личный профиль</button><input id="speechImport" type="file" accept="application/json,.json" hidden></div>
       <label><input id="busLight" type="checkbox"> Облегчённая графика автобуса · со следующего входа в игру</label><label>Режим автобуса <select id="busMode"><option value="touch">Касание</option><option value="attempt">Звуковая попытка · слово не распознаётся</option><option value="command">Команда · экспериментальный Vosk</option></select></label><p>Для отправления — «би-би», «поехали» или «ещё»; в движении — «стой». Проверено на синтетических примерах, не на детском голосе. Можно всегда нажать автобус. Уровень речи меняется в общей родительской панели. Звуковая попытка не определяет слово или говорящего.</p><button id="busPackDownload" class="btn ghost">Скачать набор автобуса</button><span id="busPackStatus"></span><button id="busPackRemove" class="btn ghost">Удалить скачанный набор автобуса</button><details><summary>Лавка игрушек · V19</summary><label>Режим лавки<select id="shopMode"><option value="touch">Касание</option><option value="attempt">Выбор касанием, затем звуковая попытка</option><option value="command">Назови игрушку · экспериментальный ASR</option></select></label><label><input id="shopExpand" type="checkbox" checked>Дополнительно показывать короткую модель на один шаг сложнее, без требования повторить</label><label>На прилавке<select id="shopCount"><option value="2">Две игрушки</option><option value="3">Три игрушки</option></select></label><div id="shopToySettings"></div><label><input id="shopLight" type="checkbox">Облегчённая сцена со следующего входа</label><p>ASR не определяет личность и не оценивает произношение. Выбор касанием доступен всегда. Изменения набора применяются при следующем входе.</p><span id="shopPackStatus"></span><button id="shopPackDownload" class="btn ghost">Скачать лавку офлайн</button><button id="shopPackRemove" class="btn ghost">Удалить только набор лавки</button></details><p id="speechParentStatus" role="status"></p>
@@ -522,6 +548,6 @@
  <div id="familyContent"></div>
  <p id="familyMessage" role="status" aria-live="polite"></p>
 </dialog>
-<script type="module" src="js/release/v19/app-R4QBL67C.js"></script>
+<script type="module" src="js/release/v20/app-NLVI53JO.js"></script>
 </body>
 </html>

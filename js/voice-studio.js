@@ -124,5 +124,5 @@ export function createVoiceStudio({library,settings,save,glyph,onOpen}){
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(phase==='requesting'){const wasOpened=opened;close();opened=wasOpened;render('Запрос микрофона отменён. Нажмите «Записать», чтобы попробовать снова.');}else if(phase==='recording')mr?.stop();library.stop();}});
  window.addEventListener('pagehide',close);
  library.subscribe(()=>{if(opened&&phase==='idle')refresh();});
- return {open:async()=>{opened=true;onOpen();$('recGroup').value=group;refresh('Загружаем ваши записи…');await library.ready;if(opened)refresh();},close};
+ return {open:async(requestedGroup)=>{if(requestedGroup&&VOICE_GROUPS.some(([id])=>id===requestedGroup)){group=requestedGroup;query='';$('recSearch').value='';}opened=true;onOpen();$('recGroup').value=group;refresh('Загружаем ваши записи…');await library.ready;if(opened)refresh();},close};
 }
