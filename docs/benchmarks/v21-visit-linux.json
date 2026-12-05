@@ -1,0 +1,48 @@
+{
+  "game": "visit",
+  "build": "js/release/v21/app-X3RBACOE.js",
+  "browser": "155.0.8059.79",
+  "viewport": "390×844 @1, reduced motion",
+  "scope": "One cold Chromium profile, 100 ms samples of this browser’s renderer RSS in KiB. Excludes separate GPU process and OS disk cache. Pack download, first model load and warm reopen are timed separately. Native timer gaps indicate page responsiveness. No microphone or physical phone.",
+  "beforeKiB": 263608,
+  "scene": {
+    "elapsedMs": 2347,
+    "ticks": 21,
+    "maxUiGapMs": 1245,
+    "endKiB": 341032,
+    "peakKiB": 342596,
+    "rssSamples": 22
+  },
+  "packInstall": {
+    "elapsedMs": 7117,
+    "ticks": 37,
+    "maxUiGapMs": 1746,
+    "endKiB": 385488,
+    "peakKiB": 462672,
+    "rssSamples": 68
+  },
+  "coldModel": {
+    "elapsedMs": 7126,
+    "ticks": 330,
+    "maxUiGapMs": 158,
+    "endKiB": 629368,
+    "peakKiB": 789836,
+    "rssSamples": 68,
+    "engineMs": 7122
+  },
+  "releasedKiB": 363348,
+  "reopenModel": {
+    "elapsedMs": 1364,
+    "ticks": 66,
+    "maxUiGapMs": 41,
+    "endKiB": 627356,
+    "peakKiB": 627356,
+    "rssSamples": 13
+  },
+  "exitKiB": 361292,
+  "cleanup": {
+    "mic": "off",
+    "modelReleased": true,
+    "canvases": 0
+  }
+}

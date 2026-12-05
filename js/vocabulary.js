@@ -1,3 +1,4 @@
+import {TRANSPORT_CONTEXTS,TRANSPORT_LABELS,TRANSPORT_MODELS} from './transport-data.js';
 import {HOUSE_MODELS} from './house-data.js';
 // Stable public content only. Personal variants and observations belong to the local profile.
 export const SPEECH_LEVELS=['Понимание, действия и жесты','Звукоподражания','Отдельные слова','Два слова вместе','Короткие предложения','Простые диалоги'];
@@ -28,6 +29,16 @@ VOCABULARY[0].contexts={bus:['Прокатимся ещё.','Би-би!','Ещё
 VOCABULARY[0].commandForms=['ещё пузыри','дай ещё','хочу ещё','я хочу ещё пузыри'];
 for(const [id,n,sound] of [['ball','мяч','Бом!'],['bus','автобус','Би-би!'],['plane','самолёт','У-у!'],['car','машинку','Бр-р!'],['block','кубик','Тук!'],['train','паровоз','Ту-ту!']])VOCABULARY.push(unit('toy.'+id,n,'игрушки','просьба',['Покажи '+n+'.',sound,n+'.','Дай '+n+'.','Хочу '+n+'.','Зайчик, дай '+n+'. На, держи!'],['shop'],'Предложите две настоящие игрушки и примите жест, звук или слово.','assets/animal-rabbit.webp','give'));
 for(const [id,models]of Object.entries(HOUSE_MODELS))VOCABULARY.push(unit(id,{'house.knock':'тук-тук','house.open':'открой','house.greet':'привет','house.enter':'заходи','house.call':'алло','house.yes':'да','house.no':'нет','house.bye':'пока','house.more':'ещё','house.give':'дай'}[id],'общение','диалог',models,['visit','phone'],'Поздоровайтесь с игрушкой, позвоните ей и помашите на прощание.','assets/bear-hero.webp','social'));
+// Keep earlier vocabulary IDs, custom pronunciations and family observations shared across vehicles.
+for(const [id,contexts] of Object.entries(TRANSPORT_CONTEXTS)){
+ const entry=VOCABULARY.find(item=>item.id===id);
+ entry.contexts={...entry.contexts,...contexts};
+ entry.games=[...new Set([...entry.games,...Object.keys(contexts)])];
+}
+for(const [id,models] of Object.entries(TRANSPORT_MODELS)){
+ VOCABULARY.push(unit(id,TRANSPORT_LABELS[id],'транспорт','действие',models,['airport','railway'],
+  'Посадите игрушечного пассажира и вместе отправьте транспорт в путь.','assets/bear-hero.webp','travel'));
+}
 const byId=new Map(VOCABULARY.map(v=>[v.id,v]));
 export const vocabularyEntry=id=>byId.get(id);
 export const speechModel=(id,level=3,vars={})=>{const entry=byId.get(id);return ((entry?.contexts?.[vars.game]||entry?.models)?.[Math.max(0,Math.min(5,level-1))]||entry?.ru||'').replace(/\{(\w+)\}/g,(_,key)=>vars[key]||'предмет');};
@@ -36,12 +47,19 @@ export const SKILLS=[['understanding','Понимание'],['actions','Дейс
 
 export function createSpeechProfile(getState,save){
  let simpler=false;
- const defaults=()=>({version:1,level:Math.max(1,Math.min(6,(getState().stage||1)+1)),skills:{},variants:{},review:{},disabled:[],observations:{},suggestions:false});
+ const defaults=()=>({version:1,level:Math.max(1,Math.min(6,(getState().stage||1)+1)),skills:{},variants:{},review:{},disabled:[],observations:{},suggestions:false,transportMode:'touch',transportQuality:'balanced',transportScenarios:['airport','railway'],transportMuted:[]});
  const read=()=>({...defaults(),...(getState().speechProfile||{})});
  const write=patch=>{const prior=getState().speechProfile;getState().speechProfile={...read(),...patch};if(!save()){getState().speechProfile=prior;throw Error('Не удалось сохранить настройки на устройстве');}window.dispatchEvent(new Event('matvey:profile'));};
  const valid=p=>{
   if(!p||p.version!==1||!Number.isInteger(p.level)||p.level<1||p.level>6)throw Error('Неверный профиль');
   const result={...defaults(),level:p.level,suggestions:!!p.suggestions,busLight:!!p.busLight,houseMode:['touch','attempt','command'].includes(p.houseMode)?p.houseMode:'touch',houseLight:!!p.houseLight,houseGuests:Array.isArray(p.houseGuests)&&p.houseGuests.some(x=>['bunny','fox','duck'].includes(x))?[...new Set(p.houseGuests.filter(x=>['bunny','fox','duck'].includes(x)))]:['bunny','fox','duck'],houseMuted:Array.isArray(p.houseMuted)?p.houseMuted.filter(x=>typeof x==='string'&&x.length<=180).slice(0,500):[],shopMode:['touch','attempt','command'].includes(p.shopMode)?p.shopMode:'touch',shopLight:!!p.shopLight,shopExpand:p.shopExpand!==false,shopCount:p.shopCount===2?2:3,shopToys:Array.isArray(p.shopToys)?p.shopToys.filter(x=>['ball','bus','plane','car','block','train'].includes(x)):undefined,busMode:['touch','attempt','command'].includes(p.busMode)?p.busMode:'touch',bubbleMode:['touch','attempt','command'].includes(p.bubbleMode)?p.bubbleMode:'touch'};
+  if(['touch','attempt','command'].includes(p.transportMode))result.transportMode=p.transportMode;
+  if(['high','balanced','light'].includes(p.transportQuality))result.transportQuality=p.transportQuality;
+  if(Array.isArray(p.transportScenarios)){
+   const routes=['airport','railway'].filter(id=>p.transportScenarios.includes(id));
+   if(routes.length)result.transportScenarios=routes;
+  }
+  if(Array.isArray(p.transportMuted))result.transportMuted=[...new Set(p.transportMuted.filter(text=>typeof text==='string'&&text.length<=180))].slice(0,500);
   for(const [key] of SKILLS)if(Number.isInteger(p.skills?.[key])&&p.skills[key]>=1&&p.skills[key]<=6)result.skills[key]=p.skills[key];
   result.disabled=VOCABULARY.filter(v=>p.disabled?.includes(v.id)).map(v=>v.id);
   for(const v of VOCABULARY){

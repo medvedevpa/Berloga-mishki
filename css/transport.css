@@ -1,0 +1,259 @@
+/* The frame and ticket stay outside the interactive 3D viewport. */
+#transportScr {
+  --travel-ink: #234e52;
+  --travel-paint: #317d80;
+  --travel-dark: #174e52;
+  --travel-rim: #a5c4b8;
+  --travel-paper: #fcf4dd;
+  --travel-base: #d8e7d9;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1470px;
+  height: 100dvh;
+  min-height: 0;
+  overflow: auto;
+  padding: max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+  gap: 11px;
+  align-items: stretch;
+  color: var(--travel-ink);
+  font-family: Nunito, 'Trebuchet MS', system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 25% 0, #fffcdfb8, transparent 57%),
+    repeating-linear-gradient(135deg, #ffffff0f 0 1px, transparent 1px 6px),
+    linear-gradient(145deg, #f7efd8, var(--travel-base) 78%);
+}
+#transportScr[data-game="railway"] {
+  --travel-ink: #294e45;
+  --travel-paint: #4a7b60;
+  --travel-dark: #284f42;
+  --travel-rim: #b5c498;
+  --travel-base: #e1e6c8;
+}
+.transport-header, .transport-board, .transport-toolbar {
+  width: min(100%,1270px);
+  margin-inline: auto;
+}
+.transport-header {
+  display: flex;
+  align-items: center;
+  gap: clamp(5px,1.2vw,16px);
+  flex: none;
+}
+#transportTitle {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0 .15em;
+  font-size: clamp(19px,3vw,36px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -.035em;
+  color: var(--travel-dark);
+  text-shadow: 0 2px #ffffe6;
+  text-wrap: balance;
+}
+.transport-tool {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 49px;
+  height: 48px;
+  padding: 10px;
+  background: linear-gradient(#fffae9,#f5e5c0);
+  color: var(--travel-dark);
+  border: 2px solid #fff9e5;
+  outline: 1px solid #315d4c28;
+  border-radius: 16px;
+  box-shadow: 0 3px 0 #9daa88, 0 5px 8px #3d5b4a17;
+}
+.transport-tool svg { display: block; width: 26px; height: 26px; pointer-events: none; }
+#transportHome { color: #fff4d8; background: linear-gradient(var(--travel-paint),var(--travel-dark)); border-color: #528883; box-shadow: 0 3px 0 var(--travel-dark),0 5px 8px #23413d29; }
+.transport-board {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 3px solid #fffae4;
+  border-radius: clamp(20px,3vw,36px);
+  background: var(--travel-paper);
+  box-shadow: 0 0 0 1px var(--travel-rim),0 5px 0 var(--travel-rim),0 12px 24px #45644422;
+}
+.transport-stage {
+  position: relative;
+  isolation: isolate;
+  flex: auto;
+  min-height: min(43dvh,340px);
+  overflow: hidden;
+  background: #abd7df;
+}
+#transportView, #transportFlat { position: absolute; inset: 0; }
+#transportView canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#transportFlat { background: #99cdd3 center / cover no-repeat; }
+#transportScr[data-game="airport"] #transportFlat { background-image: url('../assets/airport-cover-v21.webp'); }
+#transportScr[data-game="railway"] #transportFlat { background-image: url('../assets/railway-cover-v21.webp'); }
+#transportStatus {
+  z-index: 1;
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(88%,520px);
+  width: max-content;
+  padding: 9px 16px;
+  border: 1px solid #fff8dc;
+  border-radius: 15px;
+  background: #fff9e9f5;
+  color: var(--travel-ink);
+  box-shadow: 0 3px 7px #324a4929;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+.transport-ticket {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px,2.2vw,26px);
+  padding: 10px clamp(13px,2.5vw,34px) 13px;
+  border-top: 1px solid #ead8b0;
+  background:
+    linear-gradient(180deg,#fcf6df00 75%,#e8cb9240),
+    repeating-linear-gradient(45deg,#efd7a51a 0 1px,transparent 1px 5px),
+    var(--travel-paper);
+}
+.transport-guide {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px,1.4vw,22px);
+  flex: 1;
+  min-width: 0;
+}
+.transport-guide img {
+  width: clamp(58px,7vw,98px);
+  height: clamp(62px,7.8vw,108px);
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px #815d3425);
+}
+#transportText {
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(17px,2.1vw,28px);
+  line-height: 1.22;
+  letter-spacing: -.018em;
+  font-weight: 800;
+  color: #344d42;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+#transportActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+#transportActions:not(:empty) {
+  padding-inline-start: clamp(12px,2.4vw,30px);
+  border-inline-start: 2px dashed #ccbf99;
+}
+#transportActions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 64px;
+  min-width: 74px;
+  max-width: 195px;
+  padding: 6px 15px 6px 10px;
+  border: 2px solid #fff8e0;
+  border-radius: 21px;
+  color: #fff9de;
+  background: linear-gradient(155deg,var(--travel-paint),var(--travel-dark));
+  box-shadow: 0 0 0 1px #254c433d,0 4px 0 var(--travel-dark);
+  font-size: clamp(15px,1.5vw,19px);
+  font-weight: 800;
+  line-height: 1.12;
+}
+#transportActions button svg, #transportActions button img {
+  flex: none;
+  display: block;
+  width: 42px;
+  height: 42px;
+  padding: 5px;
+  border-radius: 14px;
+  background: #fff1c9;
+  pointer-events: none;
+}
+#transportActions button > :only-child { margin-inline: auto; }
+#transportActions button:has(> :only-child) { padding: 6px; }
+#transportActions button span { overflow-wrap: anywhere; }
+#transportScr button:active:not(:disabled) { transform: translateY(2px); }
+#transportScr button:focus-visible { outline: 3px solid #813995; outline-offset: 2px; }
+#transportScr button:disabled { opacity: .55; }
+#transportScr button,#transportScr img { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.transport-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex: none;
+  padding-top: 3px;
+}
+.transport-toolbar .transport-tool { width: 56px; height: 45px; border-radius: 24px; padding: 9px; }
+.transport-toolbar .transport-tool svg { width: 24px; height: 24px; }
+.world-tile .world-cover.airport-cover { background: #b4d5d9 url('../assets/airport-cover-v21.webp') center / cover; }
+.world-tile .world-cover.railway-cover { background: #cad6a8 url('../assets/railway-cover-v21.webp') center / cover; }
+.world-cover.airport-cover::after, .world-cover.railway-cover::after { content: none; }
+@media (max-width:650px) {
+  #transportScr {
+    gap: 9px;
+    padding: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+  }
+  .transport-header { gap: 6px; }
+  .transport-tool { width: 44px; height: 44px; border-radius: 14px; padding: 8px; }
+  .transport-ticket { display: grid; gap: 6px; padding: 7px 12px 10px; }
+  .transport-guide img { width: 54px; height: 56px; }
+  #transportText { font-size: clamp(16px,4.5vw,20px); }
+  #transportActions { gap: 8px; }
+  #transportActions:not(:empty) { padding: 7px 0 0; border-inline-start: 0; border-top: 2px dashed #d3c8a7; }
+  #transportActions button { min-width: 57px; min-height: 49px; max-width: 230px; padding: 4px 12px 4px 5px; border-radius: 16px; font-size: 15px; }
+  #transportActions button svg, #transportActions button img { width: 36px; height: 36px; padding: 4px; border-radius: 11px; }
+  #transportStatus { top: 8px; font-size: 13px; }
+}
+@media (orientation:landscape) and (max-height:520px) and (min-width:540px) {
+  #transportScr { gap: 5px; padding: 5px 9px 6px; }
+  .transport-header { height: 45px; }
+  .transport-header .transport-tool { width: 44px; height: 44px; padding: 8px; }
+  .transport-board { display: grid; grid-template-columns: minmax(0,1fr) minmax(158px,24%); border-radius: 20px; }
+  .transport-stage { min-height: 156px; }
+  .transport-ticket { justify-content: center; flex-direction: column; padding: 8px; gap: 5px; }
+  .transport-guide { flex: none; flex-direction: column; gap: 2px; text-align: center; }
+  .transport-guide img { width: 44px; height: 44px; }
+  #transportText { font-size: 15px; }
+  #transportActions:not(:empty) { flex-wrap: wrap; padding: 5px 0 0; border: 0; }
+  #transportActions button { min-height: 43px; padding: 3px 6px; border-radius: 12px; font-size: 13px; }
+  #transportActions button svg { width: 32px; height: 32px; }
+  .transport-toolbar { padding: 0; }
+  .transport-toolbar .transport-tool { height: 44px; width: 48px; }
+}
+#transportActions button[aria-pressed="true"] { outline: 3px solid #b77822; outline-offset: 2px; background: #244d45; }
+#transportFlat > svg {
+  position: absolute;
+  width: clamp(60px,14vmin,105px);
+  height: clamp(60px,14vmin,105px);
+  left: 6%; bottom: 7%;
+  padding: 12px;
+  border-radius: 26%;
+  background: #fff4d9;
+  box-shadow: 0 4px 0 #be9e6e,0 8px 13px #274b4438;
+}
+#transportFlat:is([data-stage="loadingBag"],[data-stage="coupling"],[data-stage="boarding"],[data-stage="collecting"]) > svg {
+  animation: transport-carry 1.5s ease both;
+}
+@keyframes transport-carry { 80%,100% { transform: translate(80%,-36%) rotate(-7deg); } }
+#transportScr[data-paused="true"] #transportFlat > svg { animation-play-state: paused; }
+@media (prefers-reduced-motion:reduce) {
+  #transportFlat:is([data-stage]) > svg { animation:none; }
+}

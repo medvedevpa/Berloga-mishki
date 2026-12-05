@@ -7,7 +7,7 @@
   if(requested){location.reload();return;}
   if(hadController){button.textContent='Открыть новую версию';label.textContent='Обновление готово';button.onclick=()=>location.reload();}
  });
- const workerURL='./sw.js?v='+(typeof __MATVEY_RELEASE_VERSION__==='undefined'?'20':__MATVEY_RELEASE_VERSION__);
+ const workerURL='./sw.js?v='+(typeof __MATVEY_RELEASE_VERSION__==='undefined'?'21.0.0':__MATVEY_RELEASE_VERSION__);
  const ready=navigator.serviceWorker.register(workerURL,{updateViaCache:'none'}).then(r=>{registration=r;return r;}).catch(()=>{label.textContent='Проверка обновлений недоступна. Попробуйте позже.';return null;});
  button.onclick=async()=>{button.disabled=true;label.textContent='Проверяем обновление…';try{const r=registration||await ready;if(!r)throw Error();requested=true;await r.update();if(r.installing){label.textContent='Загружаем новую версию…';r.installing.addEventListener('statechange',function(){if(this.state==='redundant'){requested=false;button.disabled=false;label.textContent='Не удалось загрузить обновление. Попробуйте позже.';}});return;}
    // A query bypasses an old cache entry for index.html without touching stored data.

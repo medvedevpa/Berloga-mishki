@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Играем и говорим — Мишка Матвей</title>
 <meta name="theme-color" content="#79c85d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Мишка Матвей"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./icon-192.png">
-<link rel="stylesheet" href="css/stylesheet-v20-69dc06a7a0.css">
+<link rel="stylesheet" href="css/stylesheet-v21-3fc1a1ed79.css">
 </head>
 <body>
 
@@ -24,7 +24,10 @@
     </div>
     <section class="world-catalog" aria-label="Игры в 3D">
  <div class="world-catalog-heading"><h2>Игры в 3D</h2><span>Бери · двигай · говори</span></div>
- <div class="world-catalog-grid"><button class="world-tile" id="visitBtn"><span class="world-cover house-visit-cover" aria-hidden="true"></span><div><strong>В гости к Матвею</strong><small>Открывай дверь · встречай друзей</small></div><b>›</b></button>
+ <div class="world-catalog-grid">
+  <button class="world-tile" id="airportBtn"><span class="world-cover airport-cover" aria-hidden="true"></span><div><strong>Аэропорт Матвея</strong><small>Загрузи чемодан и взлетай</small></div><b aria-hidden="true">›</b></button>
+  <button class="world-tile" id="railwayBtn"><span class="world-cover railway-cover" aria-hidden="true"></span><div><strong>Железная дорога Матвея</strong><small>Прицепи вагоны и вези друзей</small></div><b aria-hidden="true">›</b></button>
+  <button class="world-tile" id="visitBtn"><span class="world-cover house-visit-cover" aria-hidden="true"></span><div><strong>В гости к Матвею</strong><small>Открывай дверь · встречай друзей</small></div><b>›</b></button>
 <button class="world-tile" id="phoneBtn"><span class="world-cover house-phone-cover" aria-hidden="true"></span><div><strong>Игрушечный телефон</strong><small>Алло! Привет! Как дела?</small></div><b>›</b></button><button class="world-tile" id="shopBtn"><span class="world-cover shop-cover" aria-hidden="true"></span><div><strong>Зайчик, дай мяч!</strong><small>Выбираю · прошу · играю</small></div><b>›</b></button>
   <button class="world-tile" id="busBtn"><span class="world-cover" aria-hidden="true"></span><div><strong>Автобус Матвея · 3D</strong><small>Едем, сажаем друзей, говорим</small></div><b>›</b></button>
   <button class="world-tile" id="picnicBtn"><span class="world-cover" aria-hidden="true"></span><div><strong>Лесное кафе · 3D</strong><small>Мою, мешаю, угощаю</small></div><b>›</b></button>
@@ -33,7 +36,7 @@
  </div>
  <p id="gameLoadError" role="status" hidden>Игра не загрузилась. Нажмите «Обновить приложение» и попробуйте снова.</p>
 </section>
-<div class="app-update"><span>Версия 20 · В гости к Матвею</span><button id="appUpdate" type="button">Обновить приложение</button><span id="appUpdateStatus" role="status" aria-live="polite"></span></div>
+<div class="app-update"><span>Версия 21 · Транспортный мир</span><button id="appUpdate" type="button">Обновить приложение</button><span id="appUpdateStatus" role="status" aria-live="polite"></span></div>
 <p id="picnicLoadError" role="status" hidden>Не удалось загрузить игру. Проверьте загрузку обновления и попробуйте снова.</p>
     <div class="home-actions home-actions-v6">
 
@@ -58,6 +61,35 @@
 
 
 <!-- v12: local WebGL playroom, loaded only on entry. -->
+
+<section id="transportScr" class="screen" hidden aria-labelledby="transportTitle">
+ <header class="transport-header">
+  <button type="button" class="transport-tool" id="transportHome" aria-label="На главную" title="На главную"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="assets/transport-icons-v21.svg#home"></use></svg></button>
+  <h1 id="transportTitle">Аэропорт Матвея</h1>
+  <button type="button" class="transport-tool" id="transportSwitch" aria-label="Сменить игру" title="Сменить игру"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="assets/transport-icons-v21.svg#switch"></use></svg></button>
+  <button type="button" class="transport-tool" data-gear aria-label="Для родителей" title="Для родителей"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="assets/transport-icons-v21.svg#gear"></use></svg></button>
+ </header>
+ <div class="transport-board">
+  <div class="transport-stage">
+   <div id="transportView"></div>
+   <div id="transportFlat" aria-hidden="true"></div>
+   <span id="transportStatus" role="status" hidden></span>
+  </div>
+  <div class="transport-ticket">
+   <div class="transport-guide">
+    <img src="assets/bear-hero.webp" alt="Мишка Матвей" draggable="false">
+    <p id="transportText" aria-live="polite"></p>
+   </div>
+   <div id="transportActions" role="group" aria-label="Действия в игре"></div>
+  </div>
+ </div>
+ <footer class="transport-toolbar">
+  <button type="button" class="transport-tool" id="transportReplay" aria-label="Повторить подсказку" title="Повторить подсказку"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="assets/transport-icons-v21.svg#sound"></use></svg></button>
+  <button type="button" class="transport-tool" id="transportRetry" aria-label="Послушать голос" title="Послушать голос"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="assets/transport-icons-v21.svg#mic"></use></svg></button>
+  <button type="button" class="transport-tool" id="transportHelp" aria-label="Сделать касанием" title="Сделать касанием"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="assets/transport-icons-v21.svg#hand"></use></svg></button>
+  <button type="button" class="transport-tool" id="transportPause" aria-label="Пауза" title="Пауза"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32"><use href="assets/transport-icons-v21.svg#pause"></use></svg></button>
+ </footer>
+</section>
 <section id="houseScr" class="screen" hidden aria-label="В гости к Матвею">
  <header class="house-top"><button id="houseHome" class="house-icon" aria-label="Домой">⌂</button><h1 id="houseTitle">В гости к Матвею</h1><button id="houseSwitch" class="house-icon" aria-label="Игрушечный телефон">☎&#xfe0e;</button><button class="house-icon" data-gear aria-label="Для родителей">⚙</button></header>
  <div class="house-stage">
@@ -464,6 +496,23 @@
       <div class="speech-resource"><strong>Речевой модуль · отдельная загрузка</strong><span id="speechPackStatus"></span><button id="speechPackDownload" class="btn ghost">Скачать речевой модуль</button><button id="speechPackRemove" class="btn ghost">Удалить речевой модуль</button></div>
       <div class="speech-resource"><strong>Подробные 3D-модели · отдельный набор</strong><span id="modelsPackStatus"></span><button id="modelsPackDownload" class="btn ghost">Скачать все 3D-модели</button><button id="modelsPackRemove" class="btn ghost">Удалить скачанный 3D-набор</button></div>
       <button id="packCancel" class="btn ghost" hidden>Отменить загрузку</button>
+
+      <details id="transportParent">
+        <summary>Аэропорт и железная дорога</summary>
+        <fieldset><legend>Доступные игры</legend>
+          <label><input type="checkbox" data-transport-scenario="airport" checked> Аэропорт</label>
+          <label><input type="checkbox" data-transport-scenario="railway" checked> Железная дорога</label>
+        </fieldset>
+        <label>Управление<select id="transportMode"><option value="touch">Касание</option><option value="attempt">Выбор и звуковая попытка</option><option value="command">Локальное распознавание команды · экспериментальное</option></select></label>
+        <label>Графика со следующего входа<select id="transportQuality"><option value="high">Высокая</option><option value="balanced" selected>Сбалансированная</option><option value="light">Облегчённая</option></select></label>
+        <label>Речевые подсказки · общий навык «Слова»<select id="transportLevel"></select></label>
+        <label>Реплика<select id="transportPhrase"></select></label>
+        <label><input type="checkbox" id="transportPhraseEnabled"> Озвучивать эту реплику</label>
+        <button type="button" id="transportStudio" class="btn ghost">Записать реплики транспорта</button>
+        <div class="speech-resource"><strong>Аэропорт офлайн</strong><span id="airportPackStatus"></span><button id="airportPackDownload" class="btn ghost">Скачать аэропорт</button><button id="airportPackRemove" class="btn ghost">Удалить набор аэропорта</button></div>
+        <div class="speech-resource"><strong>Железная дорога офлайн</strong><span id="railwayPackStatus"></span><button id="railwayPackDownload" class="btn ghost">Скачать железную дорогу</button><button id="railwayPackRemove" class="btn ghost">Удалить набор дороги</button></div>
+        <p>За столом посадите маленького пассажира в игрушечный поезд или самолёт. Скажите «поехали» или «лети» и подождите жеста, звука или слова. Пусть ребёнок сам отправит игрушку в путь.</p>
+      </details>
       <details id="houseParent">
         <summary>В гости к Матвею · домик и телефон</summary>
         <fieldset><legend>Кого можно встретить и позвать</legend><div id="houseGuestSettings"></div></fieldset>
@@ -548,6 +597,6 @@
  <div id="familyContent"></div>
  <p id="familyMessage" role="status" aria-live="polite"></p>
 </dialog>
-<script type="module" src="js/release/v20/app-NLVI53JO.js"></script>
+<script type="module" src="js/release/v21/app-IXNICPW6.js"></script>
 </body>
 </html>

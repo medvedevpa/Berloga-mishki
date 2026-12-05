@@ -21,6 +21,7 @@ export class SpeechEngine{
   const token=++this.epoch;this.state='loading';const start=performance.now();
   this.loading=(async()=>{
    if(!(await packStatus('speech')).complete)throw Error('Сначала загрузите речевой модуль в настройках родителей.');
+   if(token!==this.epoch)throw Error('Загрузка отменена');
    await loadLibrary();if(token!==this.epoch)throw Error('Загрузка отменена');
    const model=new window.Vosk.Model(resourceURL('optional/speech/ru-small-0.22.tar.gz'),-1);this.model=model;
    await new Promise((resolve,reject)=>{
@@ -30,9 +31,9 @@ export class SpeechEngine{
     model.on('load',event=>event.result?finish(resolve):finish(reject,Error('Модель не загрузилась')));
     model.on('error',event=>finish(reject,Error(event.error||'Ошибка речевого модуля')));
    });
-   if(token!==this.epoch){model.terminate();throw Error('Загрузка отменена');}
+   if(token!==this.epoch)throw Error('Загрузка отменена');
    this.startupMs=performance.now()-start;this.state='ready';
-  })().catch(error=>{if(token===this.epoch){this.model?.terminate();this.model=null;this.state='error';}throw error;}).finally(()=>{if(token===this.epoch)this.loading=null;});
+  })().catch(error=>{if(token===this.epoch){this.releaseModel();this.state='error';}throw error;}).finally(()=>{if(token===this.epoch)this.loading=null;});
   return this.loading;
  }
  configure(commands,sampleRate){
@@ -47,5 +48,12 @@ export class SpeechEngine{
  accept(samples,rate){this.recognizer?.acceptWaveformFloat(samples,rate);}
  finish(){this.recognizer?.retrieveFinalResult();}
  stop(){this.recognizer?.remove();this.recognizer=null;}
- dispose(){this.epoch++;this.cancelLoad?.();this.cancelLoad=null;this.stop();this.model?.terminate();this.model=null;this.loading=null;this.state='idle';}
+ releaseModel(){
+  const model=this.model;this.model=null;
+  if(!model)return;
+  // In pinned vosk-browser 0.0.8 Model.terminate only enqueues a message. During startup
+  // its handler can run before the WASM model exists. End this dedicated Worker immediately.
+  try{model.terminate();}finally{model.worker?.terminate();}
+ }
+ dispose(){this.epoch++;this.cancelLoad?.();this.cancelLoad=null;this.stop();this.releaseModel();this.loading=null;this.state='idle';}
 }

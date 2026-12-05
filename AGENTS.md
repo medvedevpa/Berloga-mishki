@@ -57,4 +57,8 @@ package.json 18.0.0, js/release/v18/, css/stylesheet-v18-*. Начинать с 
 
 ## V20 — домик и игрушечный телефон
 
-Актуальный этап — package.json 20.0.0, js/release/v20/, css/stylesheet-v20-*. Начинать с компактного HANDOFF и docs/releases/V20.md, затем HOUSE_ARCHITECTURE.md. Сценарии #visit/#phone используют одну HouseScene и единственную SpeechSession пузырей. Источники — house-game/data/scene/guests.js и css/house.css. Модели — npm run models:house. Не регенерировать опубликованные V15/V18/V19 ресурсы. После публикации новые *-v20.glb также неизменяемы. Проверки — npm run test:house, полная регрессия npm test. Фактические результаты, расход памяти и ограничения графики фиксируются в отчёте релиза.
+Исторический этап — package.json 20.0.0, js/release/v20/, css/stylesheet-v20-*. Начинать с компактного HANDOFF и docs/releases/V20.md, затем HOUSE_ARCHITECTURE.md. Сценарии #visit/#phone используют одну HouseScene и единственную SpeechSession пузырей. Источники — house-game/data/scene/guests.js и css/house.css. Модели — npm run models:house. Не регенерировать опубликованные V15/V18/V19 ресурсы. После публикации новые *-v20.glb также неизменяемы. Проверки — npm run test:house, полная регрессия npm test. Фактические результаты, расход памяти и ограничения графики фиксируются в отчёте релиза.
+
+## V21 — аэропорт и железная дорога
+
+Текущие входы — #airport и #railway. См. HANDOFF, docs/TRANSPORT_ARCHITECTURE.md и docs/releases/V21.md. Сборка npm run build, целевые проверки npm run test:transport. Новые модели создаются командой npm run models:transport. У опубликованного арта неизменяемые URL. Для правок игровых фраз, состояний, движения и оформления используйте раздельные модули из карты архитектуры. Гостевые модели и speech pack общие с прежними играми.

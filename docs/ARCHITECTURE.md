@@ -37,3 +37,7 @@
 ## V20 — общая домашняя локация
 
 Домик и телефон имеют один renderer, новые версионные GLB и прежнюю SpeechSession. Состояния и управление — house-game.js, контент — house-data.js, графика — house-scene.js/house-guests.js. Две игры используют прежний профиль, Vocabulary Engine, local-voice и optional cache. Сборка передаёт версию в URL регистрации SW. Подробности — [HOUSE_ARCHITECTURE.md](HOUSE_ARCHITECTURE.md).
+
+## V21 — транспорт
+
+Две лениво загружаемые сцены используют общий контроллер, настройки, синтез эффектов и управление GPU. Запускается один мир. Карта маршрутов, исходники моделей и границы модулей — [TRANSPORT_ARCHITECTURE.md](TRANSPORT_ARCHITECTURE.md).

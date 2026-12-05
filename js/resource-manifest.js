@@ -34,6 +34,40 @@ export const RESOURCE_PACKS={
       "sha256": "8bce3c9dad73ee5e750f701f54d9e079e1aa6ada0da83b7c405ae402bcbc0a38"
     }
   ],
+  "airport": [
+    {
+      "path": "optional/airport/airport-v21.glb",
+      "bytes": 5513904,
+      "sha256": "bc71c75bf2fd8a565b0ae3f91a42f28f94531ab4e109af36daa0f1189d4eaa05"
+    },
+    {
+      "path": "optional/transport/alpine-sky-v21.webp",
+      "bytes": 97248,
+      "sha256": "dc2b32a0dc537f6cfd485c194548dddcd71f073239510142633a11949e9b1010"
+    },
+    {
+      "path": "optional/house/guests-v20.glb",
+      "bytes": 2531384,
+      "sha256": "cf24a7343ac0660f49174efb4b0bda7d314c98a26e9e0c18cdf4df2396f902c2"
+    }
+  ],
+  "railway": [
+    {
+      "path": "optional/railway/railway-v21.glb",
+      "bytes": 8596092,
+      "sha256": "506d1b3c0d8cea769ce5272e6c0d4654f78cfc94dba7392192b20f5a2c08aa3f"
+    },
+    {
+      "path": "optional/transport/alpine-sky-v21.webp",
+      "bytes": 97248,
+      "sha256": "dc2b32a0dc537f6cfd485c194548dddcd71f073239510142633a11949e9b1010"
+    },
+    {
+      "path": "optional/house/guests-v20.glb",
+      "bytes": 2531384,
+      "sha256": "cf24a7343ac0660f49174efb4b0bda7d314c98a26e9e0c18cdf4df2396f902c2"
+    }
+  ],
   "bus": [
     {
       "path": "optional/bus/bus-v18.glb",

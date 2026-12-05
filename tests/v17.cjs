@@ -6,17 +6,31 @@ const base=process.env.MATVEY_TEST_URL||'http://localhost:8765',out=fs.mkdtempSy
  p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(r.method()==='POST')uploads.push(r.url())});
  await p.addInitScript(()=>{
   window.__tts=[];window.__ttsDelay=20;window.__tracks=[];
-  speechSynthesis.speak=u=>{window.__tts.push(u.text);u.onstart?.();setTimeout(()=>u.onend?.(),window.__ttsDelay);};speechSynthesis.cancel=()=>{};
+  speechSynthesis.speak=u=>{
+   window.__tts.push(u.text);u.onstart?.();
+   if(window.__holdCardVoice)window.__finishCardVoice=()=>u.onend?.();
+   else setTimeout(()=>u.onend?.(),window.__ttsDelay);
+  };speechSynthesis.cancel=()=>{};
   const get=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async constraints=>{const s=await get(constraints);window.__tracks.push(...s.getTracks());return s;};
  });
  await p.goto(base);await p.evaluate(()=>window.__matveyVoice.ready);
- await p.click('#liveBtn');await p.evaluate(()=>{window.__matveyVoice.stop();window.__tts=[];window.__ttsDelay=2200;});
- const card=p.locator('#liveCards button:visible');await card.dispatchEvent('pointerdown',{pointerType:'touch',button:0});
- for(let n=0;n<20;n++){await p.waitForTimeout(45);await card.dispatchEvent('pointerdown',{pointerType:'touch',button:0});}
- assert.equal(await p.evaluate(()=>window.__tts.length),1);await p.waitForTimeout(1400);
- const count=await p.evaluate(()=>window.__tts.length);await card.dispatchEvent('pointerdown',{pointerType:'touch',button:0});assert.equal(await p.evaluate(()=>window.__tts.length),count);
- await p.waitForTimeout(700);await card.dispatchEvent('pointerdown',{pointerType:'touch',button:0});assert.equal(await p.evaluate(()=>window.__tts.length),count+1);
- await p.click('#liveHome');await p.evaluate(()=>{window.__ttsDelay=20;});console.log('PASS: 20 repeated card taps, full playback, cooldown and exit');
+ await p.click('#liveBtn');
+ await p.evaluate(()=>{window.__matveyVoice.stop();window.__tts=[];window.__holdCardVoice=true;});
+ const card=p.locator('#liveCards button:visible');
+ const playback=await card.evaluate(async btn=>{
+  const tap=()=>btn.dispatchEvent(new PointerEvent('pointerdown',{pointerType:'touch',button:0}));
+  tap();
+  for(let i=0;i<20;i++){await new Promise(done=>setTimeout(done,45));tap();}
+  const during=window.__tts.length;
+  window.__holdCardVoice=false;
+  window.__finishCardVoice();await window.MatveyGameBridge.whenIdle();
+  // Test the cooldown immediately after the real player reports that the test utterance ended.
+  tap();await Promise.resolve();const justEnded=window.__tts.length;
+  await new Promise(done=>setTimeout(done,750));tap();await window.MatveyGameBridge.whenIdle();
+  return {during,justEnded,afterPause:window.__tts.length};
+ });
+ assert.deepEqual(playback,{during:1,justEnded:1,afterPause:2});
+ await p.click('#liveHome');console.log('PASS: 20 repeated card taps, full playback, cooldown and exit');
  const parent=async()=>{await p.evaluate(()=>document.getElementById('parent').hidden=false);await p.locator('#speechParentDetails').evaluate(el=>{el.open=true;el.querySelectorAll('details').forEach(d=>d.open=true)});};
  await parent();assert.equal(await p.locator('#speechLevel option').count(),6);
  await p.selectOption('#speechLevel','5');await p.locator('[data-skill=words]').selectOption('4');

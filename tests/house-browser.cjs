@@ -3,7 +3,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const origin = (process.env.MATVEY_TEST_URL || 'http://localhost:8780').replace(/\/$/, '');
-const release = origin + '/release-v20.html';
+const release = origin + '/release-v21.html';
 async function launch(fixture) {
   const args = ['--no-sandbox','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'];
   if (fixture) args.push('--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream',

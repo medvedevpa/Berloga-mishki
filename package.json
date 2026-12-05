@@ -1,10 +1,10 @@
 {
   "name": "matvey-speech-play",
-  "version": "20.0.0",
+  "version": "21.0.0",
   "private": true,
   "description": "Buildless offline family games. Dependencies are only for development checks.",
   "scripts": {
-    "test": "node tests/smoke.cjs && node tests/regression.cjs && node tests/picnic.cjs && node tests/picnic-fallback.cjs && node tests/world-games.cjs && node tests/voice.cjs && node tests/v17.cjs && node tests/upgrade-v20.cjs && node tests/bus.cjs && node tests/bus-voice.cjs && node tests/bus-safety.cjs && node tests/bus-input.cjs && node tests/shop.cjs && node tests/shop-asr.cjs && node tests/shop-safety.cjs && node tests/shop-mic.cjs && npm run test:house",
+    "test": "node tests/smoke.cjs && node tests/regression.cjs && node tests/picnic.cjs && node tests/picnic-fallback.cjs && node tests/world-games.cjs && node tests/voice.cjs && node tests/v17.cjs && node tests/upgrade-v21.cjs && node tests/bus.cjs && node tests/bus-voice.cjs && node tests/bus-safety.cjs && node tests/bus-input.cjs && node tests/shop.cjs && node tests/shop-asr.cjs && node tests/shop-safety.cjs && node tests/shop-mic.cjs && npm run test:house && npm run test:transport",
     "cache": "python3 tools/update-cache.py",
     "vendor:three": "node tools/vendor-three.cjs",
     "build": "node tools/build-release.cjs",
@@ -16,7 +16,9 @@
     "test:shop": "node tests/shop.cjs && node tests/shop-asr.cjs && node tests/shop-safety.cjs && node tests/shop-mic.cjs",
     "models:shop": "blender -b -t 2 --python tools/build-shop.py",
     "test:house": "node tests/house.cjs && node tests/house-asr.cjs && node tests/house-mic.cjs",
-    "models:house": "blender -b -t 2 --python tools/build-house.py && blender -b -t 2 --python tools/build-guests.py"
+    "models:house": "blender -b -t 2 --python tools/build-house.py && blender -b -t 2 --python tools/build-guests.py",
+    "models:transport": "blender -b -t 2 --python tools/build-airport.py && blender -b -t 2 --python tools/build-railway.py",
+    "test:transport": "node tests/resource-packs.cjs && node tests/transport.cjs && node tests/transport-asr.cjs"
   },
   "devDependencies": {
     "playwright": "^1.58.0",

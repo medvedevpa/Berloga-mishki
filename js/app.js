@@ -282,8 +282,8 @@ function buildLesson(){
 
 /* ======================= СОСТОЯНИЕ ЭКРАНОВ ======================= */
 let L=null,waitTm=null,sessionStart=Date.now(),childMode=false,wakeLock=null,breakShown=false;
-const SCREENS=['home','lesson','end','roomScr','bubScr','recScr','adventureScr','montessoriScr','discoveryScr','liveScr','magicScr','picnicScr','worldScr','busScr','shopScr','houseScr'];
-function show(id){if(id!=='houseScr')window.__house?.close();if(id!=='shopScr')window.__shop?.close();if(id!=='busScr')window.__bus?.close();if(id!=='bubScr')bubbleGame?.close();if(id!=='recScr')voiceStudio?.close();SCREENS.forEach(s=>$(s).hidden=(s!==id));}
+const SCREENS=['home','lesson','end','roomScr','bubScr','recScr','adventureScr','montessoriScr','discoveryScr','liveScr','magicScr','picnicScr','worldScr','busScr','shopScr','houseScr','transportScr'];
+function show(id){if(id!=='transportScr')window.__transport?.close();if(id!=='houseScr')window.__house?.close();if(id!=='shopScr')window.__shop?.close();if(id!=='busScr')window.__bus?.close();if(id!=='bubScr')bubbleGame?.close();if(id!=='recScr')voiceStudio?.close();SCREENS.forEach(s=>$(s).hidden=(s!==id));}
 const alive=tok=>!!L&&L.tok===tok&&childMode&&!breakShown;
 function overLimit(){return !!S.sessionMin&&(Date.now()-sessionStart)>=S.sessionMin*60000*FAST()*(window.__fast?50:1);}
 
@@ -799,6 +799,7 @@ $('voiceSel').addEventListener('change',e=>{S.voiceURI=e.target.value;pickVoice(
 $('rate').addEventListener('input',e=>{S.rate=+e.target.value;$('rateVal').textContent=S.rate.toFixed(2);save();});
 $('voiceTest').onclick=()=>{S.voiceOn=true;say('Привет! Давай поиграем! Ма-ма, па-па, дай!');};
 $('recOpen').onclick=openRec;
+$('transportStudio').onclick=()=>voiceStudio.open('transport');
 $('houseStudio').onclick=()=>voiceStudio.open('house');
 $('panelChild').onclick=openModeSheet;
 $('closeParent').onclick=()=>{$('parent').hidden=true;};
@@ -1406,7 +1407,7 @@ window.MatveyGameBridge={
  say,stop:stopSpeak,tap:sndTap,good:sndGood,isSpeaking:localVoice.isSpeaking,whenIdle:localVoice.whenIdle,
  profile:speechProfile,model:(id,vars)=>speechProfile.enabled(id)?speechModel(id,speechProfile.level('words'),vars):'Поиграем вместе.',
  enter:(screen='picnicScr')=>{L=null;stopWait();storyStop();mClearTimer();magicClear();clearTimeout(D.timer);D.stamp++;stopSpeak();show(screen);},
- home:()=>{if(['#cafe','#parcels','#garden','#bubbles','#bus','#shop','#visit','#phone'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);renderHome();},
+ home:()=>{if(['#cafe','#parcels','#garden','#bubbles','#bus','#shop','#visit','#phone','#airport','#railway'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);renderHome();},
  award:(kind='picnic')=>{S.stars++;const key={picnic:'picnicServed',parcels:'parcelsDelivered',garden:'gardenHarvested',bus:'busTrips'}[kind]||'picnicServed';S[key]=(S[key]||0)+1;save();}
 };
 bubbleGame=createBubbleGame({bridge:()=>window.MatveyGameBridge,profile:speechProfile,bindTap:bindKidTap});

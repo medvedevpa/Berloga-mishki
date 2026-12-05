@@ -1,0 +1,131 @@
+{
+  "game": "airport",
+  "build": "js/release/v21/app-X3RBACOE.js",
+  "browser": "155.0.8059.79",
+  "viewport": "390×844 @1, reduced motion",
+  "scope": "One cold Chromium profile, 100 ms samples of this browser’s renderer RSS in KiB. Excludes separate GPU process and OS disk cache. Pack download, first model load and warm reopen are timed separately. Native timer gaps indicate page responsiveness. No microphone or physical phone.",
+  "beforeKiB": 263540,
+  "scene": {
+    "elapsedMs": 2301,
+    "ticks": 10,
+    "maxUiGapMs": 2061,
+    "endKiB": 338620,
+    "peakKiB": 338620,
+    "rssSamples": 23
+  },
+  "packInstall": {
+    "elapsedMs": 378423,
+    "ticks": 268,
+    "maxUiGapMs": 2085,
+    "endKiB": 340196,
+    "peakKiB": 433176,
+    "rssSamples": 3656
+  },
+  "coldModel": {
+    "elapsedMs": 5092,
+    "ticks": 205,
+    "maxUiGapMs": 885,
+    "endKiB": 582852,
+    "peakKiB": 828056,
+    "rssSamples": 50,
+    "engineMs": 4207
+  },
+  "releasedKiB": 318744,
+  "reopenModel": {
+    "elapsedMs": 2119,
+    "ticks": 67,
+    "maxUiGapMs": 758,
+    "endKiB": 571960,
+    "peakKiB": 571960,
+    "rssSamples": 20
+  },
+  "idle": {
+    "begin": {
+      "frame": 451,
+      "triangles": 250800,
+      "textures": 18,
+      "geometries": 94,
+      "pixelRatio": 0.85,
+      "software": true,
+      "quality": "balanced",
+      "aircraft": {
+        "x": 0,
+        "height": 0,
+        "gearDown": true,
+        "doorAngle": 0,
+        "fanAngle": 0,
+        "visiblePassengers": 2,
+        "suitcaseVisible": true
+      }
+    },
+    "end": {
+      "frame": 455,
+      "triangles": 250800,
+      "textures": 18,
+      "geometries": 94,
+      "pixelRatio": 0.85,
+      "software": true,
+      "quality": "balanced",
+      "aircraft": {
+        "x": 0,
+        "height": 0,
+        "gearDown": true,
+        "doorAngle": 0,
+        "fanAngle": 0,
+        "visiblePassengers": 2,
+        "suitcaseVisible": true
+      }
+    },
+    "elapsedMs": 3324,
+    "renderedFrames": 4,
+    "renderFps": 1.2
+  },
+  "animation": {
+    "from": "loadingBag",
+    "begin": {
+      "frame": 461,
+      "triangles": 250800,
+      "textures": 18,
+      "geometries": 94,
+      "pixelRatio": 0.85,
+      "software": true,
+      "quality": "balanced",
+      "aircraft": {
+        "x": 0,
+        "height": 0,
+        "gearDown": true,
+        "doorAngle": 0,
+        "fanAngle": 0,
+        "visiblePassengers": 2,
+        "suitcaseVisible": true
+      }
+    },
+    "end": {
+      "frame": 464,
+      "triangles": 244924,
+      "textures": 18,
+      "geometries": 94,
+      "pixelRatio": 0.85,
+      "software": true,
+      "quality": "balanced",
+      "aircraft": {
+        "x": 0,
+        "height": 0,
+        "gearDown": true,
+        "doorAngle": 0,
+        "fanAngle": 0,
+        "visiblePassengers": 2,
+        "suitcaseVisible": false
+      }
+    },
+    "elapsedMs": 2647,
+    "renderedFrames": 3,
+    "renderFps": 1.1
+  },
+  "exitKiB": 320500,
+  "cleanup": {
+    "mic": "off",
+    "modelReleased": true,
+    "canvases": 0
+  }
+}

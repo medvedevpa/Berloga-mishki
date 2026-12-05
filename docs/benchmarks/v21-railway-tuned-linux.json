@@ -1,0 +1,189 @@
+{
+  "game": "railway",
+  "build": "js/release/v21/app-WZKIG5B4.js",
+  "browser": "155.0.8059.79",
+  "viewport": "390×844 @1, reduced motion",
+  "scope": "One cold Chromium profile, 100 ms samples of this browser’s renderer RSS in KiB. Excludes separate GPU process and OS disk cache. Pack download, first model load and warm reopen are timed separately. Native timer gaps indicate page responsiveness. No microphone or physical phone.",
+  "beforeKiB": 263600,
+  "scene": {
+    "elapsedMs": 1475,
+    "ticks": 12,
+    "maxUiGapMs": 1185,
+    "endKiB": 348616,
+    "peakKiB": 348616,
+    "rssSamples": 14
+  },
+  "packInstall": {
+    "elapsedMs": 6537,
+    "ticks": 26,
+    "maxUiGapMs": 665,
+    "endKiB": 396892,
+    "peakKiB": 465428,
+    "rssSamples": 63
+  },
+  "coldModel": {
+    "elapsedMs": 3241,
+    "ticks": 158,
+    "maxUiGapMs": 52,
+    "endKiB": 641444,
+    "peakKiB": 844692,
+    "rssSamples": 32,
+    "engineMs": 3237
+  },
+  "releasedKiB": 375200,
+  "reopenModel": {
+    "elapsedMs": 1613,
+    "ticks": 67,
+    "maxUiGapMs": 251,
+    "endKiB": 640052,
+    "peakKiB": 640052,
+    "rssSamples": 16
+  },
+  "idle": {
+    "begin": {
+      "frame": 36,
+      "triangles": 313788,
+      "textures": 9,
+      "geometries": 80,
+      "pixelRatio": 0.72,
+      "software": true,
+      "quality": "balanced",
+      "train": {
+        "head": {
+          "id": "engine",
+          "x": -8.20084835861614,
+          "z": -0.40144755890447414,
+          "distance": 18.815606004194585,
+          "heading": -0.08846751973848008
+        },
+        "vehicles": [
+          {
+            "id": "engine",
+            "x": -8.20084835861614,
+            "z": -0.40144755890447414,
+            "distance": 18.815606004194585,
+            "heading": -0.08846751973848008
+          }
+        ],
+        "railError": 0.009630880370442796,
+        "landmark": null
+      }
+    },
+    "end": {
+      "frame": 49,
+      "triangles": 313788,
+      "textures": 9,
+      "geometries": 80,
+      "pixelRatio": 0.72,
+      "software": true,
+      "quality": "balanced",
+      "train": {
+        "head": {
+          "id": "engine",
+          "x": -8.20084835861614,
+          "z": -0.40144755890447414,
+          "distance": 18.815606004194585,
+          "heading": -0.08846751973848008
+        },
+        "vehicles": [
+          {
+            "id": "engine",
+            "x": -8.20084835861614,
+            "z": -0.40144755890447414,
+            "distance": 18.815606004194585,
+            "heading": -0.08846751973848008
+          }
+        ],
+        "railError": 0.009630880370442796,
+        "landmark": null
+      }
+    },
+    "elapsedMs": 2916,
+    "renderedFrames": 13,
+    "renderFps": 4.5
+  },
+  "animation": {
+    "from": "coupling",
+    "begin": {
+      "frame": 53,
+      "triangles": 313308,
+      "textures": 9,
+      "geometries": 80,
+      "pixelRatio": 0.72,
+      "software": true,
+      "quality": "balanced",
+      "train": {
+        "head": {
+          "id": "engine",
+          "x": -8.20084835861614,
+          "z": -0.40144755890447414,
+          "distance": 18.815606004194585,
+          "heading": -0.08846751973848008
+        },
+        "vehicles": [
+          {
+            "id": "engine",
+            "x": -8.20084835861614,
+            "z": -0.40144755890447414,
+            "distance": 18.815606004194585,
+            "heading": -0.08846751973848008
+          },
+          {
+            "id": "coach",
+            "x": -12.515201768078551,
+            "z": 0.7178703508759137,
+            "distance": 14.51062747216447,
+            "heading": -0.01014452812669644
+          }
+        ],
+        "railError": 0.009630880370442796,
+        "landmark": null
+      }
+    },
+    "end": {
+      "frame": 58,
+      "triangles": 313788,
+      "textures": 9,
+      "geometries": 80,
+      "pixelRatio": 0.72,
+      "software": true,
+      "quality": "balanced",
+      "train": {
+        "head": {
+          "id": "engine",
+          "x": -8.20084835861614,
+          "z": -0.40144755890447414,
+          "distance": 18.815606004194585,
+          "heading": -0.08846751973848008
+        },
+        "vehicles": [
+          {
+            "id": "engine",
+            "x": -8.20084835861614,
+            "z": -0.40144755890447414,
+            "distance": 18.815606004194585,
+            "heading": -0.08846751973848008
+          },
+          {
+            "id": "coach",
+            "x": -12.07510110481464,
+            "z": -0.5833854098455026,
+            "distance": 14.935606004194586,
+            "heading": -0.013844564679118074
+          }
+        ],
+        "railError": 0.009630880370442796,
+        "landmark": null
+      }
+    },
+    "elapsedMs": 1264,
+    "renderedFrames": 5,
+    "renderFps": 4
+  },
+  "exitKiB": 374140,
+  "cleanup": {
+    "mic": "off",
+    "modelReleased": true,
+    "canvases": 0
+  }
+}

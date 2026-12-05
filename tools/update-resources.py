@@ -10,9 +10,13 @@ def glbs(folder):
     return [p.relative_to(root).as_posix() for p in sorted((root / folder).glob('*.glb'))]
 
 
+shared_landscape = ['optional/transport/alpine-sky-v21.webp']
+
 files = {
     'speech': ['optional/speech/vosk-0.0.8.js', 'optional/speech/ru-small-0.22.tar.gz'],
     'shop': ['assets/models/bunny-chef-v15.glb', 'optional/bus/bus-v18.glb', *glbs('optional/shop')],
+    'airport': [*glbs('optional/airport'), *shared_landscape, 'optional/house/guests-v20.glb'],
+    'railway': [*glbs('optional/railway'), *shared_landscape, 'optional/house/guests-v20.glb'],
     'bus': glbs('optional/bus'),
     'models': glbs('assets/models'),
     'house': ['optional/house/house-v20.glb', 'optional/house/guests-v20.glb',

@@ -1,0 +1,48 @@
+{
+  "game": "visit",
+  "build": "js/release/v20/app-NLVI53JO.js",
+  "browser": "155.0.8059.79",
+  "viewport": "390×844 @1, reduced motion",
+  "scope": "One cold Chromium profile, 100 ms samples of this browser’s renderer RSS in KiB. Excludes separate GPU process and OS disk cache. Pack download, first model load and warm reopen are timed separately. Native timer gaps indicate page responsiveness. No microphone or physical phone.",
+  "beforeKiB": 264016,
+  "scene": {
+    "elapsedMs": 1374,
+    "ticks": 17,
+    "maxUiGapMs": 773,
+    "endKiB": 341540,
+    "peakKiB": 341540,
+    "rssSamples": 14
+  },
+  "packInstall": {
+    "elapsedMs": 1952,
+    "ticks": 40,
+    "maxUiGapMs": 239,
+    "endKiB": 426188,
+    "peakKiB": 471588,
+    "rssSamples": 19
+  },
+  "coldModel": {
+    "elapsedMs": 4765,
+    "ticks": 234,
+    "maxUiGapMs": 63,
+    "endKiB": 723228,
+    "peakKiB": 878708,
+    "rssSamples": 45,
+    "engineMs": 4759
+  },
+  "releasedKiB": 461152,
+  "reopenModel": {
+    "elapsedMs": 1602,
+    "ticks": 78,
+    "maxUiGapMs": 43,
+    "endKiB": 725776,
+    "peakKiB": 725776,
+    "rssSamples": 16
+  },
+  "exitKiB": 458876,
+  "cleanup": {
+    "mic": "off",
+    "modelReleased": true,
+    "canvases": 0
+  }
+}
