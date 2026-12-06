@@ -18,8 +18,8 @@ async function capture() {
     // Under software WebGL a CDP screenshot can take longer than a whole scene.
     // Install the browser clock before startup so the live production RAF and
     // stage timers can later be stepped together for individual film frames.
-    await page.clock.install({time:new Date()});
-    await page.goto(release+'#'+(route==='railway'?'railway':'airport'));
+    if(route!=='high')await page.clock.install({time:new Date()});
+    await page.goto(route==='high'?release:release+'#'+(route==='railway'?'railway':'airport'));
     const cdp = await page.context().newCDPSession(page);
     const shot = async (name, cover) => {
       assert(await page.evaluate(()=>window.__transport.state().webgl),'3D scene present');
@@ -41,13 +41,31 @@ async function capture() {
     };
     const resize=async(width,height)=>{await page.setViewportSize({width,height});await delay(800);};
     const play=async(id,next)=>{await button(page,id).click();await stage(page,next);};
+    if(route==='high'){
+      await page.waitForFunction(()=>window.__speechProfile&&window.__sp);
+      await resize(1280,800);
+      await page.locator('#transportQuality').selectOption('high',{force:true});
+      assert.equal(await page.evaluate(()=>window.__speechProfile.read().transportQuality),'high');
+      for(const game of ['airport','railway']){
+        if(game==='airport')await page.locator('#airportBtn').click();
+        else await page.locator('#transportSwitch').click();
+        await stage(page,game==='airport'?'baggage':'wagons');
+        await ready(page);
+        await page.waitForFunction(()=>{
+          const view=window.__transport.metrics();
+          return view.quality==='high' && view.frame>=3;
+        },null,{timeout:75000});
+        await shot(game+'-high-1280',game);
+      }
+      return;
+    }
     await ready(page);
     console.log('Build',await page.locator('script[src*="/release/v"]').getAttribute('src'));
     await page.evaluate(()=>{window.__sp.S().voiceOn=false;});
 
     if(route!=='railway'){
       await delay(900);await shot('airport-390');
-      await resize(1280,800);await shot('airport-1280','airport');
+      await resize(1280,800);await shot('airport-1280');
       await play('load','door');await play('open','board');
       await resize(390,844);await shot('airport-gate-390');
       await play('board','boarding');await delay(1400);await shot('airport-boarding-390');
@@ -57,7 +75,7 @@ async function capture() {
       await page.click('#transportSwitch');
     }
     await ready(page);await stage(page,'wagons');
-    await resize(1280,800);await shot('railway-1280','railway');
+    await resize(1280,800);await shot('railway-1280');
     await resize(390,844);await shot('railway-390');
     await play('coach','wagons');await play('freight','passengers');await delay(550);
     await shot('railway-platform-390');await play('board','platform');
