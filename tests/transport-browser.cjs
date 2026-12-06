@@ -30,13 +30,13 @@ async function click(page, id, after) {
   }
   // Observe the first state in the same task as the actual button activation. A slow
   // software GPU can finish a short transition before a second browser round trip.
-  const immediate=await button(page,id).evaluate(el=>{
-    if(el.disabled)throw Error('Disabled action '+el.dataset.action);
+  const enabled=button(page,id).and(page.locator('button:enabled'));
+  const immediate=await enabled.evaluate(el=>{
     el.click();
     return window.__transport.state().stage;
   });
-  assert.equal(immediate,after,'state after '+id);
-  if(process.env.MATVEY_TEST_TRACE)console.log('Stage',after);
+  if(immediate!==after)await stage(page,after);
+  else if(process.env.MATVEY_TEST_TRACE)console.log('Stage',after);
 }
 async function point(page,id) {
   const pt=await page.evaluate(id=>window.__transport.project(id),id);

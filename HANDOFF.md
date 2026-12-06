@@ -1,6 +1,6 @@
 # Передача разработки
 
-V21.0.0 «Большой транспортный мир Матвея», база V20.0.0 (3feb78d), ветка main. Код и статус публикации зафиксированы в [отчёте V21](docs/releases/V21.md). Предыдущие релизы сохраняются в docs/releases.
+V21.0.0 «Большой транспортный мир Матвея», база V20.0.0 (3feb78d), ветка main. GitHub Pages опубликовал сборку app-IXNICPW6.js из 01f27fe. [Отчёт и журнал публикации](docs/releases/V21.md). Предыдущие релизы сохраняются в docs/releases.
 
 Обе карточки находятся в начале раздела «Игры в 3D». Прямые маршруты — release-v21.html#airport и release-v21.html#railway. Игровые фразы находятся в transport-data.js, состояния и речевой ввод в transport-game.js, общая работа с GPU в transport-scene.js. Свои модели и анимацию задают airport-scene.js и railway-scene.js. [Карта архитектуры](docs/TRANSPORT_ARCHITECTURE.md)
 
